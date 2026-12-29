@@ -1,6 +1,6 @@
 ---
 name: room-schema-governance
-description: Ensures Room database integrity, non-destructive schema evolution, tracked schema exports, and main-safe persistence rules.
+description: Enforce Android Room database schema integrity and non-destructive evolution. Use when adding, editing, or deleting @Entity, @Database, @AutoMigration, Migration, or exported room schema JSON files, or reviewing DAO suspend/Flow/withTransaction main-safety.
 metadata:
   author: Albert Martorell Garcia
   version: 2.1.0
@@ -34,7 +34,7 @@ Whenever any `@Entity` class is modified, added, or deleted, you **MUST**:
 - **Use manual `Migration(X, Y)`** when `<X>.json` is missing or custom SQL/data transformation is required. Follow the official `MIGRATION_<from>_<to>` constant convention (e.g., `MIGRATION_2_3`) grouped inside `<DatabaseName>Migrations.kt`, and register it with `.addMigrations(...)`.
 - **Deployed vs. Unapplied PR Migration Discipline**:
   - **NEVER** rewrite or mutate migrations already merged/deployed to persistent environments.
-  - **Fix unapplied migrations in place**: During repair iterations or `review-fix` rounds on an open, unmerged PR, refine the PR's unapplied `MIGRATION_X_Y` and regenerated `<Y>.json` in place rather than stacking extra `MIGRATION_Y_Z` steps or copy-paste patches.
+  - **Fix unapplied migrations in place**: While a feature branch is still unmerged, refine its unapplied `MIGRATION_X_Y` and regenerated `<Y>.json` in place rather than stacking extra `MIGRATION_Y_Z` steps or copy-paste patches.
 - **NEVER** leave `.fallbackToDestructiveMigration(...)` in shared integration, staging, or release branches (permitted only for throwaway pre-v1 local prototypes).
 
 ### 4. Main-Safety & Transactions
