@@ -70,7 +70,7 @@ components:
     rounded: "{rounded.md}"
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "#FFFFFF"
+    textColor: "{colors.background}"
     rounded: "{rounded.pill}"
   sync-error-banner:
     backgroundColor: "{colors.errorSurface}"
@@ -149,7 +149,7 @@ Tipografía nativa de Material 3 (Roboto / Sans del sistema) sin fuentes externa
 
 - Objetivos táctiles mínimos de `48dp x 48dp` (botón Atrás, limpiar búsqueda, tarjetas, botón Reintentar).
 - `contentDescription` en español para iconos con acción (`"Volver"`, `"Limpiar búsqueda"`, póster de cada serie) y `null` para iconos puramente decorativos.
-- Contraste AA verificado entre texto `#F1F5F7` / `#9AA6B2` y superficies `#121619` / `#1C2228`.
+- Contraste AA verificado entre texto `#F1F5F7` / `#9AA6B2` sobre superficies `#121619` / `#1C2228`, y texto oscuro `#121619` sobre botón primario `#3C948B` (5,02:1).
 
 ## Qué hacer y qué evitar
 
