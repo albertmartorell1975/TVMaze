@@ -10,9 +10,9 @@
 
 ## Handoff activo
 
-- Objetivo: Harness inicial listo a partir de los documentos de descubrimiento.
-- Notas en curso / decisiones pendientes: `none` (8 slices atómicos en `feature_list.json` con checkpoint humano tras `planner`).
-- Siguiente paso: Confirmar commit de discovery/harness y ejecutar `@workflow-orchestrator` para `tvm-01-project-bootstrap`.
+- Objetivo: `tvm-01-project-bootstrap` en implementación (`status: in_progress`, `complexity: medium`, `UI Involved: no`).
+- Notas en curso / decisiones pendientes: Checkpoints humanos activos tras `planner` e `implementer` (`["planner", "implementer"]`). En Stage 4 (Consolidación), el Orchestrator actualizará `AGENTS.md` y `.github/workflows/gate.yml` para añadir `:domain:test :usecases:test` al gate canónico.
+- Siguiente paso: Completar implementación en `.worktrees/impl-tvm-01-project-bootstrap` y pausar en checkpoint `implementer` antes de lanzar Validator.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
