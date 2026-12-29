@@ -1,0 +1,92 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify Gradle Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify AGENTS.md referenced paths exist
+        run: |
+          python3 -c '
+          import os, re, sys
+          with open("AGENTS.md", encoding="utf-8") as f:
+              text = f.read()
+          # Optional/on-demand docs may be absent before discovery or first feature
+          optional = {"CONTEXT.md", "docs/build-brief.md", "DESIGN.md", "ARCHITECTURE.md"}
+          tokens = re.findall(r"`([^`]+)`", text)
+          missing = []
+          for t in tokens:
+              if any(c in t for c in (" ", "<", ">", "*")) or t.startswith(("./", "http")) or t in optional:
+                  continue
+              if "/" in t or re.fullmatch(r"[A-Z]+\.md", t) or t == "feature_list.json":
+                  if not os.path.exists(t):
+                      missing.append(t)
+          if missing:
+              print("Missing paths referenced in AGENTS.md:", missing, file=sys.stderr)
+              sys.exit(1)
+          print("All AGENTS.md referenced paths exist.")
+          '
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master' }}
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run Canonical Gate Command
+        run: ./gradlew testDebugUnitTest lintDebug --parallel --build-cache --configuration-cache
+
+  secrets-scan:
+    name: Scan PR Commits for Secrets (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GITLEAKS_VERSION: "8.24.2"
+
+    steps:
+      - name: Checkout repository with full commit history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download pinned Gitleaks CLI
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          chmod +x gitleaks
+
+      - name: Scan PR commit range for secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: ./gitleaks git . --redact --verbose --log-opts="${BASE_SHA}..${HEAD_SHA}"
