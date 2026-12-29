@@ -74,3 +74,30 @@ N/A — 0 unit tests added/modified (matches `spec.md` §7 closed test budget of
 
 ## 3.3 Level 4 Process Death & Recreation Matrix
 N/A — stateless non-UI infrastructure bootstrap slice (`UI Involved: no` in `spec.md` §5); no stateful screens, navigation routes, or persistable user state exist in `tvm-01-project-bootstrap`.
+
+---
+
+# Validation Report: tvm-01-project-bootstrap (PR Review Round #1)
+
+> 🟢 **Validator**: `[VALIDATOR · workflow-validator]`
+> **Verdict**: `accept`
+> **Reviewed SHA (`VALIDATED_SHA`)**: `98cab88` (`98cab88169a0ee471de767c027844658261f4057`)
+> **Published Code SHA (`PUBLISHED_CODE_SHA`)**: `33f9a6f` *(code-tree parity verified against `98cab88` via `git diff --quiet`)*
+> **Base Ref**: `feature/tvm-01-project-bootstrap` (`4816db5`)
+> **Prior Validated SHA**: `b62ae4e` (Published as `d36b061`, `accept`, `UI Involved: no`, Level 4 `N/A`)
+> **Mode**: `Fast Path` (`Phase 3B: qa-verify` — bounded `review-fix` Round #1 on PR #3)
+> **Spec Contract**: `docs/features/tvm-01-project-bootstrap/spec.md` + `docs/features/tvm-01-project-bootstrap/validator/pr-review.md`
+> **Iteration**: `PR Review Round #1 (Iteration 1)`
+
+## Round #1 Verification & Edge-Case Audit (SHA `98cab88` -> Published `33f9a6f`)
+
+| Check / Mechanical Trace Probed | Verification Type | Result | Concise Evidence |
+| :--- | :---: | :---: | :--- |
+| `static-audit.mjs --base feature/tvm-01-project-bootstrap --spec docs/features/tvm-01-project-bootstrap/spec.md` | `Executed` | `PASS` | `STATIC_AUDIT_STATUS=PASS`, `HEAD_SHA=98cab88`, `FILES_AUDITED=2`, `ADDED_LINES=16`, `ADDED_TESTS=0`, `BLOCKERS=0`, `WARNINGS=0`, `PRE_EXISTING_INFO=0`, `PITEST_REQUIRED=false`, `SNAPSHOT_VISUAL_AUDIT_REQUIRED=0`, `ROOM_MIGRATION_CHANGED=false`. |
+| `[Phase 3A · Trace 1 — Untouched-Caller Ripple Trace]` | `Inspected` | `PASS` | Carried from Phase 3A (`CLEAN` @ `98cab88`): 1:1 multiset equivalence verified across all `27` declarations in `app/build.gradle.kts:51-87` and all `11` declarations in `data/build.gradle.kts:36-53`; zero compile/runtime/Hilt graph shifts for untouched callers. |
+| `[Phase 3A · Trace 2 — SDK Callback & Failure-Path Trace]` | `N/A` | `PASS` | Carried from Phase 3A (`CLEAN` @ `98cab88`): diff touches only declarative Gradle `dependencies { ... }` blocks in `app/build.gradle.kts` and `data/build.gradle.kts`. |
+| `[Phase 3A · Trace 3 — State/Data Continuity & Preview Trace]` | `Inspected` | `PASS` | Carried from Phase 3A (`CLEAN` @ `98cab88`): `ROOM_MIGRATION_CHANGED=false`; `debugImplementation(libs.androidx.compose.ui.tooling)` still inherits version resolution from `implementation(platform(libs.androidx.compose.bom))` without leaking into release builds. |
+| Round #1 PR Review Brief Fidelity (`pr-review.md`) | `Inspected` | `PASS` | Both Approved Action Items (`r5089795220`, `r5089812031`) cleanly applied; Rejected/Deferred items (`id=5089798989` Java 17 retention, `id=6549803659` skipped bot comment) strictly untouched. |
+| Canonical Gradle Verification (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) | `Executed` | `PASS` | `BUILD SUCCESSFUL in 2s` (`109 actionable tasks: 2 executed, 107 up-to-date`, configuration cache reused); `app-debug.apk` verified present; `0` Lint issues on `app/build.gradle.kts` or `data/build.gradle.kts`. |
+| Level 4 Runtime / Process Death | `N/A` | `FAST-PATH` | `UI Involved: no` (carried forward from `b62ae4e` / `d36b061`); Round #1 touches only Gradle dependency ordering. |
+| `§2.4 ⚠️ Runtime Anomalies` | `N/A` | `None` | None — Level 4 N/A. |
