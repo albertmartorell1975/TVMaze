@@ -19,7 +19,10 @@
       "tvm-01-project-bootstrap"
     ],
     "status": "accepted",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": "low",
     "pr": 4,
     "last_verified_sha": "f1e819a"
@@ -31,7 +34,10 @@
       "tvm-02-domain-contracts"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
@@ -43,7 +49,10 @@
       "tvm-01-project-bootstrap"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
@@ -56,7 +65,10 @@
       "tvm-03-data-tvmaze-cache"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
@@ -69,7 +81,10 @@
       "tvm-05-search-viewmodel"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
@@ -82,7 +97,10 @@
       "tvm-06-search-screen"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
@@ -94,7 +112,10 @@
       "tvm-07-show-detail"
     ],
     "status": "not_started",
-    "require_review_after": "planner",
+    "require_review_after": [
+      "planner",
+      "implementer"
+    ],
     "complexity": null,
     "pr": null,
     "last_verified_sha": null
