@@ -6,7 +6,7 @@
 * **`id`:** `tvm-02-domain-contracts`
 * **`area`:** `domain-and-usecases`
 * **`depends_on`:** `["tvm-01-project-bootstrap"]`
-* **`status`:** `not_started`
+* **`status`:** `accepted`
 * **`complexity`:** `low` — 7 archivos Kotlin/JVM puros pequeños entre `:domain` y `:usecases` más 1 clase de test JVM (3 `@Test` con *fake* manual), sin cambios en Gradle, DI Android, estado reactivo, red ni UI.
 * **Execution Model Guidance (Stages 2–5):** Apta para *Fast Path* (`UI Involved: no`, sin cambios de UI, navegación ni estado reactivo). Es seguro cambiar el modelo del chat a uno rápido/`Medium` antes de aprobar Stages 2–5 (o mantener **`High`** si se prefiere revisión máxima sobre los contratos fundacionales de dominio).
 * **`module_topology`:** `Layer-Based (:domain, :usecases, :data, :app)`
@@ -125,34 +125,34 @@ No persistence changes required. *(Sin Room ni persistencia en disco según `CON
 
 ## 7. Actionable Implementation Checklist (For `workflow-implementer`)
 
-- [ ] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `module-architecture-governance`, `repository-pattern-governance`, `kotlin-style` y `testing-setup`. No modificar archivos Gradle (`build.gradle.kts`, `libs.versions.toml`) ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`).
-- [ ] **Domain (`:domain`, paquete `com.albertmartorell.tvmaze.domain`):**
+- [x] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `module-architecture-governance`, `repository-pattern-governance`, `kotlin-style` y `testing-setup`. No modificar archivos Gradle (`build.gradle.kts`, `libs.versions.toml`) ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`).
+- [x] **Domain (`:domain`, paquete `com.albertmartorell.tvmaze.domain`):**
   - Crear `domain/src/main/java/com/albertmartorell/tvmaze/domain/model/Show.kt`: `data class Show(val id: Int, val name: String, val imageUrl: String?, val rating: Double?, val genres: List<String>, val status: String?, val premieredYear: String?, val summary: String?)` — estrictamente sin valores por defecto (`= ...`).
   - Crear `domain/src/main/java/com/albertmartorell/tvmaze/domain/model/DomainError.kt`: `sealed interface DomainError` con `data object NetworkUnavailable`, `data object RateLimited`, `data object ServerError`, `data object NotFound`, `data object Unknown`.
   - Crear `domain/src/main/java/com/albertmartorell/tvmaze/domain/model/Result.kt`: `sealed interface Result<out T, out E : DomainError>` con `data class Success<out T>(val data: T) : Result<T, Nothing>` y `data class Error<out E : DomainError>(val error: E) : Result<Nothing, E>`. Sin extensiones FP no utilizadas.
   - Crear `domain/src/main/java/com/albertmartorell/tvmaze/domain/model/NormalizedQuery.kt`: `@JvmInline value class NormalizedQuery private constructor(val value: String)` con propiedad `val isSearchable: Boolean get() = value.length >= MIN_LENGTH` y `companion object` al final de la clase con `const val MIN_LENGTH: Int = 2` y `fun from(rawQuery: String): NormalizedQuery = NormalizedQuery(rawQuery.trim().lowercase())`.
   - Crear `domain/src/main/java/com/albertmartorell/tvmaze/domain/repository/ShowRepository.kt`: `interface ShowRepository` con `suspend fun searchShows(query: String): Result<List<Show>, DomainError>` y `suspend fun getShowById(showId: Int): Result<Show, DomainError>`.
   - Añadir KDoc breve en inglés (1–2 frases) solo en los contratos públicos listados en la Sección 6.
-- [ ] **UseCases (`:usecases`, paquete `com.albertmartorell.tvmaze.usecases`):**
+- [x] **UseCases (`:usecases`, paquete `com.albertmartorell.tvmaze.usecases`):**
   - Crear `usecases/src/main/java/com/albertmartorell/tvmaze/usecases/SearchShowsUseCase.kt`: `class SearchShowsUseCase @Inject constructor(private val showRepository: ShowRepository)` con `suspend operator fun invoke(query: String): Result<List<Show>, DomainError>` que normaliza mediante `NormalizedQuery.from(query)`, devuelve `Result.Success(emptyList())` si `!normalizedQuery.isSearchable` y en caso contrario delega en `showRepository.searchShows(normalizedQuery.value)`.
   - Crear `usecases/src/main/java/com/albertmartorell/tvmaze/usecases/GetShowDetailUseCase.kt`: `class GetShowDetailUseCase @Inject constructor(private val showRepository: ShowRepository)` con `suspend operator fun invoke(showId: Int): Result<Show, DomainError> = showRepository.getShowById(showId)`.
-- [ ] **Testing & Integration (Plan cerrado — 3 `@Test` en total, 0 en `:domain`):**
+- [x] **Testing & Integration (Plan cerrado — 3 `@Test` en total, 0 en `:domain`):**
   - *Presupuesto:* Máximo 3 `@Test` en una única clase (`SearchShowsUseCaseTest.kt`); **0 tests** en `:domain` y **0 tests** para `GetShowDetailUseCase` (pasarela 1:1). Sin MockK/Mockito, sin Robolectric, sin `domain/src/test/`.
   - Crear `usecases/src/test/java/com/albertmartorell/tvmaze/usecases/FakeShowRepository.kt`: *fake* manual `internal class FakeShowRepository : ShowRepository` que registra `recordedQueries: MutableList<String>` y devuelve el `Result` configurado para `searchShows` / `getShowById`.
   - Crear `usecases/src/test/java/com/albertmartorell/tvmaze/usecases/SearchShowsUseCaseTest.kt` con exactamente **3 `@Test`** usando `runTest`:
     1. `invoke_normalizesQueryAndReturnsShows`: verifica que `"  Breaking Bad  "` delega `"breaking bad"` y `"Ok"` (límite exacto de 2 caracteres) delega `"ok"`, devolviendo `Result.Success` con la lista del repositorio.
     2. `invoke_queryShorterThanMinLength_returnsEmptyWithoutCallingRepository`: verifica que `""`, `"   "`, `"a"` y `" a "` devuelven `Result.Success(emptyList())` con `recordedQueries.isEmpty()`.
     3. `invoke_repositoryError_propagatesDomainError`: verifica que `Result.Error(DomainError.RateLimited)` y `Result.Error(DomainError.NetworkUnavailable)` se propagan intactos.
-- [ ] **Static Audit & Compiler Self-Verification:**
+- [x] **Static Audit & Compiler Self-Verification:**
   - Ejecutar `node .agents/skills/workflow-validator/scripts/static-audit.mjs --base feature/tvm-02-domain-contracts --spec docs/features/tvm-02-domain-contracts/spec.md` (0 blockers y 0 `UNDECLARED_DIFF_SKILLS`).
   - Ejecutar `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug --parallel --build-cache --configuration-cache`.
   - Hacer commit estrictamente de código, tests y KDoc en `wt/impl-tvm-02-domain-contracts` y devolver evidencia exacta a `workflow-orchestrator`.
 
 ## 8. Validator Checklist (For `workflow-validator`)
 
-- [ ] Implementación estrictamente acotada a `tvm-02-domain-contracts` (`WIP=1`), sin cambios en Gradle, `:data`, `:app` ni rutas protegidas, respetando `CONSTRAINTS.md` y minimizando complejidad aceptada.
-- [ ] Todos los Acceptance Scenarios (Scenarios 1–4) verificados con comportamiento real (sin stubs fijos ni `try/catch` que traguen `CancellationException`).
-- [ ] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; pureza Kotlin/JVM de `:domain`/`:usecases` (cero `android.*`), ausencia de valores por defecto en `Show`, orden canónico de modificadores/miembros y KDoc breve y precisa verificados.
-- [ ] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida; presupuesto de tests cumplido (`3` `@Test` en `SearchShowsUseCaseTest`, *fake* manual sin MockK, `0` tests triviales y `0` duplicación entre capas).
-- [ ] Level 4 registrado como `N/A` (`UI Involved: no`, elegible para *Fast Path*).
-- [ ] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-02-domain-contracts/validator/validation-report.md`.
+- [x] Implementación estrictamente acotada a `tvm-02-domain-contracts` (`WIP=1`), sin cambios en Gradle, `:data`, `:app` ni rutas protegidas, respetando `CONSTRAINTS.md` y minimizando complejidad aceptada.
+- [x] Todos los Acceptance Scenarios (Scenarios 1–4) verificados con comportamiento real (sin stubs fijos ni `try/catch` que traguen `CancellationException`).
+- [x] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; pureza Kotlin/JVM de `:domain`/`:usecases` (cero `android.*`), ausencia de valores por defecto en `Show`, orden canónico de modificadores/miembros y KDoc breve y precisa verificados.
+- [x] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida; presupuesto de tests cumplido (`3` `@Test` en `SearchShowsUseCaseTest`, *fake* manual sin MockK, `0` tests triviales y `0` duplicación entre capas).
+- [x] Level 4 registrado como `N/A` (`UI Involved: no`, elegible para *Fast Path*).
+- [x] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-02-domain-contracts/validator/validation-report.md`.

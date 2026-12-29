@@ -18,11 +18,11 @@
     "depends_on": [
       "tvm-01-project-bootstrap"
     ],
-    "status": "in_progress",
+    "status": "accepted",
     "require_review_after": "planner",
     "complexity": "low",
     "pr": null,
-    "last_verified_sha": null
+    "last_verified_sha": "f1e819a"
   },
   {
     "id": "tvm-03-data-tvmaze-cache",
