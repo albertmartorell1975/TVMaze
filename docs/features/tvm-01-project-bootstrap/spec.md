@@ -6,7 +6,7 @@
 * **`id`:** `tvm-01-project-bootstrap`
 * **`area`:** `platform-bootstrap`
 * **`depends_on`:** `[]`
-* **`status`:** `not_started`
+* **`status`:** `accepted` (`d36b061`, validado sobre `b62ae4e`)
 * **`complexity`:** `medium` — Bootstrap de 4 módulos (`:domain`, `:usecases`, `:data`, `:app`) y catálogo completo de plugins/dependencias sobre AGP `9.5.3` (Kotlin integrado) + Gradle `9.6.0` + KSP2 + Hilt, sin lógica de negocio ni pantallas de producto.
 * **Execution Model Guidance (Stages 2–5):** Mantener un modelo **`High`** durante el ciclo `Implementer ⇄ Validator` para resolver sin fricción la configuración de AGP `9.5.3` + KSP `2.3.16` + Hilt `2.61` (o usar modo 3 bloques `require_review_after: ["planner", "implementer"]` si se ejecuta Implementer en `Medium` manteniendo **`High`** en Validator).
 * **`module_topology`:** `Layer-Based (:domain, :usecases, :data, :app)`
@@ -135,39 +135,39 @@ No persistence changes required. *(Sin Room ni almacenamiento en disco según `C
 
 ## 7. Actionable Implementation Checklist (For `workflow-implementer`)
 
-- [ ] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `module-architecture-governance` y `dependency-manager`. No editar `AGENTS.md`, `.github/workflows/gate.yml`, `PROGRESS.md` ni `feature_list.json` dentro del worktree.
-- [ ] **Catálogo de versiones (`gradle/libs.versions.toml`):** Actualizar con claves en *kebab-case* y versiones estables verificadas compatibles con AGP `9.5.3` y Gradle `9.6.0`:
-  - `[versions]`: `agp = "9.5.3"`, `kotlin = "2.5.0"`, `ksp = "2.3.16"`, `hilt = "2.61"`, `hilt-navigation-compose = "1.4.0"`, `core-ktx = "1.19.1"`, `core-splashscreen = "1.2.0"`, `activity-compose = "1.13.1"`, `lifecycle = "2.11.1"`, `compose-bom = "2026.12.00"`, `navigation-compose = "2.10.2"`, `coroutines = "1.11.0"`, `kotlinx-serialization-json = "1.13.0"`, `retrofit = "3.0.0"`, `okhttp = "5.5.1"`, `coil = "3.7.0"`, `javax-inject = "1"`, `junit = "4.13.2"`.
+- [x] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `module-architecture-governance` y `dependency-manager`. No editar `AGENTS.md`, `.github/workflows/gate.yml`, `PROGRESS.md` ni `feature_list.json` dentro del worktree.
+- [x] **Catálogo de versiones (`gradle/libs.versions.toml`):** Actualizar con claves en *kebab-case* y versiones estables verificadas compatibles con AGP `9.5.3` y Gradle `9.6.0`:
+  - `[versions]`: `agp = "9.5.3"`, `kotlin = "2.4.21"` *(alineado con Hilt `2.61`)*, `ksp = "2.3.16"`, `hilt = "2.61"`, `hilt-navigation-compose = "1.4.0"`, `core-ktx = "1.19.1"`, `core-splashscreen = "1.2.0"`, `activity-compose = "1.13.1"`, `lifecycle = "2.11.1"`, `compose-bom = "2026.09.00"` *(SDK `37.0`)*, `navigation-compose = "2.10.2"`, `coroutines = "1.11.0"`, `kotlinx-serialization-json = "1.13.0"`, `retrofit = "3.0.0"`, `okhttp = "5.5.1"`, `coil = "3.6.1"` *(SDK `37.0`)*, `javax-inject = "1"`, `junit = "4.13.2"`.
   - `[plugins]`: `android-application` (`com.android.application`), `android-library` (`com.android.library`), `kotlin-jvm` (`org.jetbrains.kotlin.jvm`), `kotlin-compose` (`org.jetbrains.kotlin.plugin.compose`), `kotlin-serialization` (`org.jetbrains.kotlin.plugin.serialization`), `ksp` (`com.google.devtools.ksp`), `hilt` (`com.google.dagger.hilt.android`). **No declarar `org.jetbrains.kotlin.android`**.
   - `[libraries]`: `androidx-core-ktx`, `androidx-core-splashscreen`, `androidx-activity-compose`, `androidx-lifecycle-runtime-ktx`, `androidx-lifecycle-runtime-compose`, `androidx-lifecycle-viewmodel-compose`, `androidx-compose-bom`, `androidx-compose-ui`, `androidx-compose-ui-graphics`, `androidx-compose-ui-tooling`, `androidx-compose-ui-tooling-preview`, `androidx-compose-foundation`, `androidx-compose-material3`, `androidx-compose-animation`, `androidx-navigation-compose`, `hilt-android`, `hilt-compiler`, `androidx-hilt-navigation-compose`, `javax-inject`, `kotlinx-coroutines-core`, `kotlinx-coroutines-android`, `kotlinx-coroutines-test`, `kotlinx-serialization-json`, `retrofit`, `retrofit-converter-kotlinx-serialization`, `okhttp`, `okhttp-logging-interceptor`, `coil-compose`, `coil-network-okhttp`, `junit`.
   - Retirar `androidx-appcompat`, `material`, `androidx-junit` y `androidx-espresso-core`.
-- [ ] **Raíz (`settings.gradle.kts` y `build.gradle.kts`):**
+- [x] **Raíz (`settings.gradle.kts` y `build.gradle.kts`):**
   - Añadir `include(":domain")`, `include(":usecases")` e `include(":data")` en `settings.gradle.kts`.
   - Declarar en `build.gradle.kts` raíz los plugins del catálogo con `apply false`.
-- [ ] **Módulo `:domain` (`domain/build.gradle.kts` + `domain/.gitignore`):**
+- [x] **Módulo `:domain` (`domain/build.gradle.kts` + `domain/.gitignore`):**
   - Aplicar `alias(libs.plugins.kotlin.jvm)`, configurar Java 17 y `JvmTarget.JVM_17`.
   - Dependencias: `implementation(libs.javax.inject)`, `implementation(libs.kotlinx.coroutines.core)`, `testImplementation(libs.junit)`, `testImplementation(libs.kotlinx.coroutines.test)`.
   - Crear `domain/.gitignore` con `/build`.
-- [ ] **Módulo `:usecases` (`usecases/build.gradle.kts` + `usecases/.gitignore`):**
+- [x] **Módulo `:usecases` (`usecases/build.gradle.kts` + `usecases/.gitignore`):**
   - Aplicar `alias(libs.plugins.kotlin.jvm)`, configurar Java 17 y `JvmTarget.JVM_17`.
   - Dependencias: `implementation(project(":domain"))`, `implementation(libs.javax.inject)`, `implementation(libs.kotlinx.coroutines.core)`, `testImplementation(libs.junit)`, `testImplementation(libs.kotlinx.coroutines.test)`.
   - Crear `usecases/.gitignore` con `/build`.
-- [ ] **Módulo `:data` (`data/build.gradle.kts` + `data/.gitignore`):**
+- [x] **Módulo `:data` (`data/build.gradle.kts` + `data/.gitignore`):**
   - Aplicar `alias(libs.plugins.android.library)`, `alias(libs.plugins.kotlin.serialization)`, `alias(libs.plugins.ksp)` y `alias(libs.plugins.hilt)` (sin `kotlin-android`).
   - Configurar `namespace = "com.albertmartorell.tvmaze.data"`, `compileSdk { version = release(37) }`, `defaultConfig { minSdk = 26 }`, `buildFeatures { buildConfig = true }`, `compileOptions` Java 17 y `kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }`.
   - Dependencias: `implementation(project(":domain"))`, `implementation(libs.hilt.android)`, `ksp(libs.hilt.compiler)`, `implementation(libs.kotlinx.coroutines.core)`, `implementation(libs.kotlinx.serialization.json)`, `implementation(libs.retrofit)`, `implementation(libs.retrofit.converter.kotlinx.serialization)`, `implementation(libs.okhttp)`, `implementation(libs.okhttp.logging.interceptor)`, `testImplementation(libs.junit)`, `testImplementation(libs.kotlinx.coroutines.test)`. Cero dependencias UI/Compose.
   - Crear `data/.gitignore` con `/build`.
-- [ ] **Módulo `:app` (`app/build.gradle.kts`, manifiesto, tema y puntos de entrada):**
+- [x] **Módulo `:app` (`app/build.gradle.kts`, manifiesto, tema y puntos de entrada):**
   - Aplicar `alias(libs.plugins.android.application)`, `alias(libs.plugins.kotlin.compose)`, `alias(libs.plugins.kotlin.serialization)`, `alias(libs.plugins.ksp)` y `alias(libs.plugins.hilt)` (sin `kotlin-android`).
   - Mantener `compileSdk { version = release(37) }`, `minSdk = 26`, `targetSdk = 37`; subir `compileOptions` y `kotlin.compilerOptions.jvmTarget` a Java 17; activar `buildFeatures { compose = true; buildConfig = true }`; retirar `testInstrumentationRunner` y dependencias Views/instrumentadas.
   - Conectar `:domain`, `:usecases`, `:data`, Compose BOM (solo en `implementation`), Material 3, Animation, Navigation Compose, Lifecycle, Core SplashScreen, Hilt + KSP + `hilt-navigation-compose`, Coroutines Android, Serialization JSON, Coil 3 (`coil-compose` + `coil-network-okhttp`) y `testImplementation` (`junit`, `kotlinx-coroutines-test`).
   - Actualizar `app/src/main/AndroidManifest.xml`: añadir `xmlns:tools`, `<uses-permission android:name="android.permission.INTERNET" />`, `android:name=".TVMazeApp"` en `<application>`, y `<activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity,DiscouragedApi">` con `MAIN`/`LAUNCHER`.
   - Actualizar `app/src/main/res/values/themes.xml` a `<style name="Theme.TVMaze" parent="android:Theme.Material.NoActionBar" />`; eliminar `app/src/main/res/values-night/themes.xml` y `app/src/main/res/values/colors.xml`.
   - Crear `app/src/main/java/com/albertmartorell/tvmaze/TVMazeApp.kt` (`@HiltAndroidApp class TVMazeApp : Application()`) y `app/src/main/java/com/albertmartorell/tvmaze/MainActivity.kt` (`@AndroidEntryPoint class MainActivity : ComponentActivity()` con `enableEdgeToEdge()` antes de `setContent` y `MaterialTheme { Scaffold { innerPadding -> Box(Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) } }`).
-- [ ] **Testing & Integration (Plan cerrado — 0 tests):**
+- [x] **Testing & Integration (Plan cerrado — 0 tests):**
   - *Presupuesto:* **0 `@Test` nuevos** (capa de infraestructura sin reglas de negocio, mappers ni ViewModels; cero tests triviales).
   - *Limpieza:* Eliminar `app/src/test/java/com/albertmartorell/tvmaze/ExampleUnitTest.kt` y `app/src/androidTest/java/com/albertmartorell/tvmaze/ExampleInstrumentedTest.kt`. No crear archivos auxiliares vacíos en `src/test/` para evitar el fallo `failOnNoDiscoveredTests` de Gradle 9.
-- [ ] **Static Audit & Compiler Self-Verification:**
+- [x] **Static Audit & Compiler Self-Verification:**
   - Ejecutar `node .agents/skills/workflow-validator/scripts/static-audit.mjs --base feature/tvm-01-project-bootstrap --spec docs/features/tvm-01-project-bootstrap/spec.md` (cero bloqueantes y cero `UNDECLARED_DIFF_SKILLS`).
   - Ejecutar `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug --parallel --build-cache --configuration-cache`.
   - Si alguna versión concreta falla al resolver contra AGP `9.5.3` / Gradle `9.6.0`, aplicar regla *Fail-and-Revert* de `dependency-manager` y reportar el error exacto.
@@ -175,9 +175,9 @@ No persistence changes required. *(Sin Room ni almacenamiento en disco según `C
 
 ## 8. Validator Checklist (For `workflow-validator`)
 
-- [ ] Cambios estrictamente acotados a `tvm-01-project-bootstrap` (`WIP=1`), sin lógica de negocio prematura ni ediciones sobre rutas protegidas (`AGENTS.md`, `.github/workflows/gate.yml`, `PROGRESS.md`, `feature_list.json`).
-- [ ] Todos los Acceptance Scenarios (Scenarios 1–3) verificados con build real (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`).
-- [ ] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; pureza de `:domain`/`:usecases`, aislamiento de `:data`, seguridad del `AndroidManifest.xml` y *edge-to-edge* verificados.
-- [ ] Presupuesto de tests respetado (`0` tests triviales añadidos; `ExampleUnitTest` y `ExampleInstrumentedTest` eliminados; cero dependencias `androidTestImplementation`).
-- [ ] Level 4 registrado como `N/A` (`UI Involved: no`, sin pantallas con estado ni navegación de usuario).
-- [ ] Reporte de validación con tabla de evidencia ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-01-project-bootstrap/validator/validation-report.md`.
+- [x] Cambios estrictamente acotados a `tvm-01-project-bootstrap` (`WIP=1`), sin lógica de negocio prematura ni ediciones sobre rutas protegidas (`AGENTS.md`, `.github/workflows/gate.yml`, `PROGRESS.md`, `feature_list.json`).
+- [x] Todos los Acceptance Scenarios (Scenarios 1–3) verificados con build real (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`).
+- [x] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; pureza de `:domain`/`:usecases`, aislamiento de `:data`, seguridad del `AndroidManifest.xml` y *edge-to-edge* verificados.
+- [x] Presupuesto de tests respetado (`0` tests triviales añadidos; `ExampleUnitTest` y `ExampleInstrumentedTest` eliminados; cero dependencias `androidTestImplementation`).
+- [x] Level 4 registrado como `N/A` (`UI Involved: no`, sin pantallas con estado ni navegación de usuario).
+- [x] Reporte de validación con tabla de evidencia ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-01-project-bootstrap/validator/validation-report.md`.

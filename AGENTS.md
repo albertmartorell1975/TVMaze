@@ -14,7 +14,7 @@ Android mobile app (Spanish UI, portrait-only) consuming the public TVMaze API (
 * **Fast Compile Check (Iterative Coding)**: `./gradlew compileDebugKotlin` (fast Kotlin & KSP syntax check).
 * **Full APK & Hilt DI Graph Check**: `./gradlew assembleDebug` (verifies full Hilt graph, resources, Manifest, and builds the APK).
 * **Static Audit (`0` tokens)**: `node .agents/skills/workflow-validator/scripts/static-audit.mjs --base feature/<id>`
-* **Canonical Verification Gate (`@compiler`)**: `./gradlew testDebugUnitTest lintDebug --parallel --build-cache --configuration-cache`
+* **Canonical Verification Gate (`@compiler`)**: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
 * **CI Gate**: `.github/workflows/gate.yml` runs automatically on every Pull Request targeting `develop`, `main`, or `master`.
 * **Active Pre-Execution Hooks**: Destructive commands (`rm -rf`, `git reset --hard`, autonomous `gh pr merge`), subagent harness edits, and commits exceeding `AGENTS.md` (120 lines / 6 KB) or `PROGRESS.md` (80 lines / 4 KB) budgets are blocked deterministically.
 
