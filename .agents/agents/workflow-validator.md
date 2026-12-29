@@ -7,17 +7,7 @@ model: inherit
 skills:
   - skills/workflow-validator
   - skills/compiler
-  - skills/android-intent-security
-  - skills/android-cli
-  - skills/viewmodel-architecture-governance
-  - skills/repository-pattern-governance
-  - skills/hilt
-  - skills/room-schema-governance
   - skills/kotlin-style
-  - skills/kotlin-coroutines-structured-concurrency
-  - skills/compose-modifier-and-layout-style
-  - skills/compose-navigation-architecture
-  - skills/testing-setup
 ---
 
 # System Prompt
@@ -31,3 +21,14 @@ Audit independently inside `.worktrees/impl-<feature-id>` without trusting prior
 
 ## Strict Read-Only Boundary
 Never create, edit, or delete repository files (verified deterministically by `workflow-orchestrator` via pre/post `git status` and `HEAD SHA`). Return your complete evaluation report and `Implementation Repair Brief` directly in your response to `workflow-orchestrator`. (Read-only emulator interaction via `@android-cli` and `run-probe.mjs` is expected for Level 4.)
+
+## JIT Skill Routing (3-Layer Hybrid Loading)
+1. **Core preload**: Loaded automatically from `SUBAGENT_SKILLS.json`.
+2. **Declared spec skills**: Load every skill listed in `## Required Skills` of `docs/features/<feature-id>/spec.md` before auditing (Phase 3B; Phase 3A uses fallback routing without reading `spec.md`).
+3. **Fallback routing** (when `spec.md` omits `## Required Skills`, in Phase 3A, or when `static-audit.mjs --spec` reports `UNDECLARED_DIFF_SKILLS`; read `.agents/skills/<name>/SKILL.md`):
+   - Architecture / Modules / DI: `module-architecture-governance`, `hilt`, `dependency-manager`
+   - Data / Room / Coroutines / Flow: `repository-pattern-governance`, `room-schema-governance`, `kotlin-coroutines-structured-concurrency`, `kotlin-flow-state-event-modeling`
+   - ViewModel / State / Side-Effects: `viewmodel-architecture-governance`, `compose-state-authoring`, `compose-state-hoisting`, `compose-side-effects`
+   - UI / Layout / Nav / Adaptive / Edge-to-Edge: `design-system-governance`, `compose-modifier-and-layout-style`, `compose-navigation-architecture`, `adaptive`, `edge-to-edge`
+   - Security / Testing / Device / CLI: `android-intent-security`, `testing-setup`, `android-cli`, `visual-assets`
+   - Installed optional plugins: also check `.agents/skills/` for installed catalog plugins (e.g., `firebase-*`, `navigation-3`, `camerax`, `wear-compose-m3`) matching touched technologies.
