@@ -3,7 +3,7 @@
     "id": "tvm-01-project-bootstrap",
     "title": "Configuración base multimódulo, Compose, Hilt y red",
     "depends_on": [],
-    "status": "accepted",
+    "status": "in_progress",
     "require_review_after": [
       "planner",
       "implementer"

@@ -10,9 +10,9 @@
 
 ## Handoff activo
 
-- Objetivo: `tvm-01-project-bootstrap` aceptada (`d36b061`, validada sobre `b62ae4e`) y consolidada en `feature/tvm-01-project-bootstrap`.
-- Notas en curso / decisiones pendientes: Pines compatibles confirmados (`kotlin 2.4.21` para Hilt `2.61`, `compose-bom 2026.09.00` y `coil 3.6.1` para `android-37.0`). Gate canónico actualizado en `AGENTS.md` y `.github/workflows/gate.yml`.
-- Siguiente paso: Revisar y fusionar PR #3 en GitHub (o ejecutar `review-fix` si hay comentarios) antes de iniciar `tvm-02-domain-contracts` / `tvm-04-design-system-splash`.
+- Objetivo: `tvm-01-project-bootstrap` en `review-fix` Round #1 (`PR #3`, `status: in_progress`).
+- Notas en curso / decisiones pendientes: Ordenar bloques `dependencies` en `app/build.gradle.kts` y `data/build.gradle.kts` (mantener Java 17). Checkpoint tras `implementer` activo.
+- Siguiente paso: Aplicar Round #1 en `.worktrees/impl-tvm-01-project-bootstrap` y pausar en checkpoint `implementer` antes de re-validar.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
