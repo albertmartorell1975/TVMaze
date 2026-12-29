@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.albertmartorell.simpsons"
+    namespace = "com.albertmartorell.tvmaze"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.albertmartorell.simpsons"
+        applicationId = "com.albertmartorell.tvmaze"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

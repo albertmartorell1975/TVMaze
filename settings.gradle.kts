@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Simpsons"
+rootProject.name = "TVMaze"
 include(":app")
