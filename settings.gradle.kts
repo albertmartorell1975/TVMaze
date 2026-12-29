@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "TVMaze"
 include(":app")
+include(":domain")
+include(":usecases")
+include(":data")

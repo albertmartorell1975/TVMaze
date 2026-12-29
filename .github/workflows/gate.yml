@@ -61,7 +61,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Canonical Gate Command
-        run: ./gradlew testDebugUnitTest lintDebug --parallel --build-cache --configuration-cache
+        run: ./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache
 
   secrets-scan:
     name: Scan PR Commits for Secrets (Gitleaks)
