@@ -1,0 +1,99 @@
+[
+  {
+    "id": "tvm-01-project-bootstrap",
+    "title": "Configuración base multimódulo, Compose, Hilt y red",
+    "depends_on": [],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-02-domain-contracts",
+    "title": "Modelos de dominio, errores tipados y casos de uso con tests",
+    "depends_on": [
+      "tvm-01-project-bootstrap"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-03-data-tvmaze-cache",
+    "title": "Cliente TVMaze, caché en memoria con TTL de 3 min y tests",
+    "depends_on": [
+      "tvm-02-domain-contracts"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-04-design-system-splash",
+    "title": "Tema Material 3 TVMaze, navegación base y Splash",
+    "depends_on": [
+      "tvm-01-project-bootstrap"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-05-search-viewmodel",
+    "title": "ViewModel de búsqueda con debounce, cancelación y tests",
+    "depends_on": [
+      "tvm-02-domain-contracts",
+      "tvm-03-data-tvmaze-cache"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-06-search-screen",
+    "title": "Pantalla de búsqueda, grid de tarjetas y estados vacío/error",
+    "depends_on": [
+      "tvm-04-design-system-splash",
+      "tvm-05-search-viewmodel"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-07-show-detail",
+    "title": "Pantalla de detalle con transición Hero y tests",
+    "depends_on": [
+      "tvm-04-design-system-splash",
+      "tvm-06-search-screen"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  },
+  {
+    "id": "tvm-08-readme-verification",
+    "title": "README entregable y verificación final de calidad",
+    "depends_on": [
+      "tvm-07-show-detail"
+    ],
+    "status": "not_started",
+    "require_review_after": "planner",
+    "complexity": null,
+    "pr": null,
+    "last_verified_sha": null
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "workflow-planner": [
+    "workflow-planner"
+  ],
+  "workflow-implementer": [
+    "workflow-implementer",
+    "compiler",
+    "kotlin-style"
+  ],
+  "workflow-validator": [
+    "workflow-validator",
+    "compiler",
+    "kotlin-style"
+  ]
+}
