@@ -1,18 +1,49 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-/.idea/deviceManager.xml
-/.idea/gradle.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+
+# Local configuration & secrets
 local.properties
+.env
+keystore.properties
+*.jks
+*.keystore
+app/google-services.json
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+captures/
+
+# External native build
+.externalNativeBuild/
+.cxx/
+
+# Profiling & logs
+*.hprof
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# AI workflow worktrees
 .worktrees/
