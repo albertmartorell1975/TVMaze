@@ -2,17 +2,17 @@
 
 ## Estado actual
 
-- Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `6d996fa`)
+- Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `2594c2f`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-03-data-tvmaze-cache` (`spec.md` generada en `feature/tvm-03-data-tvmaze-cache`, pendiente revisión tras `planner`)
-- PRs abiertas / bloqueos: Ninguna (`PR #3` y `PR #4` fusionadas en `develop`)
-- Última verificación: `2026-12-30 @ 6d996fa`
+- Feature activa: `tvm-03-data-tvmaze-cache` (`in_progress` en `feature/tvm-03-data-tvmaze-cache`, Stage 2 `workflow-implementer`)
+- PRs abiertas / bloqueos: Ninguna (`PR #3`, `PR #4` y `PR #5` fusionadas en `develop`)
+- Última verificación: `2026-12-30 @ 2594c2f`
 
 ## Handoff activo
 
-- Objetivo: Revisar `docs/features/tvm-03-data-tvmaze-cache/spec.md` (`complexity: medium`, 10 archivos `:data` + 5 `@Test` JVM con *fakes* manuales, sin UI) antes de lanzar `workflow-implementer`.
-- Notas en curso / decisiones pendientes: Checkpoint humano tras `"planner"` y `"implementer"` (`require_review_after: ["planner", "implementer"]`); sin preguntas bloqueantes.
-- Siguiente paso: Aprobar `spec.md` de `tvm-03-data-tvmaze-cache` para iniciar Stage 2 (`workflow-implementer`) en worktree aislado.
+- Objetivo: Implementar `:data` (`TvMazeApi`, DTOs, `ShowMapper`/`HtmlSanitizer`, `InMemoryShowCache`, `TimeProvider`, `ShowRepositoryImpl`, módulos Hilt y 5 `@Test` JVM) en `.worktrees/impl-tvm-03-data-tvmaze-cache`.
+- Notas en curso / decisiones pendientes: Checkpoint humano tras `"implementer"` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Esperar resultado de `workflow-implementer`, pasar a `"passing"` y detenerse en checkpoint `"implementer"`.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
