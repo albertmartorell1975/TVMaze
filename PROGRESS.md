@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `ae28980`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-02-domain-contracts` (`accepted` en `feature/tvm-02-domain-contracts`)
-- PRs abiertas / bloqueos: `PR #4` (`tvm-02-domain-contracts` -> `develop`, pendiente de revisión/merge humano)
+- Feature activa: `tvm-02-domain-contracts` (`review-fix` Round #1 `in_progress` en PR #4)
+- PRs abiertas / bloqueos: `PR #4` (`tvm-02-domain-contracts` -> `develop`, `review-fix` Round #1 en curso)
 - Última verificación: `2026-12-29 @ f1e819a`
 
 ## Handoff activo
 
-- Objetivo: `tvm-02-domain-contracts` validada y aceptada (`f1e819a`, paridad con `19c9452`, `Fast Path`, `3/3` tests JVM en verde) en PR #4.
-- Notas en curso / decisiones pendientes: Pendiente de revisión/merge humano de PR #4 en `develop`; desbloquea `tvm-03-data-tvmaze-cache` tras el merge.
-- Siguiente paso: Revisar y fusionar PR #4 (en paralelo ya es ejecutable `tvm-04-design-system-splash`).
+- Objetivo: `review-fix` Round #1 en PR #4 — simplificar `NormalizedQuery` a `object QueryNormalizer` y pasar el *Job Story* de `spec.md` a español.
+- Notas en curso / decisiones pendientes: Pausa obligatoria tras `workflow-implementer` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Aplicar delta en `.worktrees/impl-tvm-02-domain-contracts` y detenerse en el checkpoint de `implementer`.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 

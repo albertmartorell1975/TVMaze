@@ -37,9 +37,9 @@ Establecer la frontera pura de dominio y casos de uso que desacopla la lógica d
 * No añadir MockK, Mockito, Robolectric ni tests triviales para `Show`, `DomainError`, `Result` o la pasarela 1:1 `GetShowDetailUseCase`.
 
 ### Job Story
-When implemento las capas de datos y presentación de TVMaze,
-I want disponer de modelos puros, errores tipados, contrato de repositorio y casos de uso validados en JVM,
-so I can construir la caché, los ViewModels y la UI sobre una frontera estable sin acoplamiento a red ni a Android.
+Cuando implemento las capas de datos y presentación de TVMaze,
+quiero disponer de modelos puros, errores tipados, contrato de repositorio y casos de uso validados en JVM,
+para poder construir la caché, los ViewModels y la UI sobre una frontera estable sin acoplamiento a red ni a Android.
 
 ### Acceptance Scenarios
 
