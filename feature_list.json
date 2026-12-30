@@ -33,14 +33,14 @@
     "depends_on": [
       "tvm-02-domain-contracts"
     ],
-    "status": "in_progress",
+    "status": "accepted",
     "require_review_after": [
       "planner",
       "implementer"
     ],
     "complexity": "medium",
     "pr": 6,
-    "last_verified_sha": "b336586"
+    "last_verified_sha": "ef0705a"
   },
   {
     "id": "tvm-04-design-system-splash",
