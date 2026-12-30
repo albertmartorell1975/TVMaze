@@ -18,7 +18,7 @@ data class DetailRoute(
 )
 
 /**
- * Returns the canonical Hero shared-element key pairing a show card poster
+ * Type-safe Hero shared-element key pairing a show card poster
  * with its detail poster.
  */
-fun showPosterSharedElementKey(showId: Int): String = "show-poster-$showId"
+data class ShowPosterSharedElementKey(val showId: Int)
