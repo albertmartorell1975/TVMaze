@@ -33,7 +33,7 @@
     "depends_on": [
       "tvm-02-domain-contracts"
     ],
-    "status": "accepted",
+    "status": "in_progress",
     "require_review_after": [
       "planner",
       "implementer"
