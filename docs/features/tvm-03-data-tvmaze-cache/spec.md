@@ -6,7 +6,7 @@
 * **`id`:** `tvm-03-data-tvmaze-cache`
 * **`area`:** `data-network-cache`
 * **`depends_on`:** `["tvm-02-domain-contracts"]`
-* **`status`:** `not_started`
+* **`status`:** `accepted`
 * **`complexity`:** `medium` — Implementa la capa `:data` completa (cliente Retrofit + OkHttp + Kotlinx Serialization, saneado HTML en Kotlin puro, caché en memoria *thread-safe* con TTL de 3 min y `TimeProvider` inyectable, `safeCall` con propagación de `CancellationException`, módulos Hilt `@Provides`/`@Binds` y 5 `@Test` JVM), acotada a un único módulo sin cambios en Gradle ni en UI.
 * **Execution Model Guidance (Stages 2–5):** Complejidad `medium` sin UI (`UI Involved: no`) y con pausa configurada (`require_review_after: ["planner", "implementer"]`). Se recomienda mantener **`High`** durante todo el bucle, o ejecutar `workflow-implementer` en `Medium` y volver a **`High`** antes de lanzar `workflow-validator` para auditar concurrencia, caché y grafo Hilt.
 * **`module_topology`:** `Layer-Based (:domain, :usecases, :data, :app)`
@@ -157,25 +157,25 @@ No persistence changes required. *(Sin Room ni almacenamiento en disco según `C
 
 ## 7. Actionable Implementation Checklist (For `workflow-implementer`)
 
-- [ ] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `repository-pattern-governance`, `hilt`, `kotlin-coroutines-structured-concurrency`, `kotlin-style` y `testing-setup`. No modificar archivos Gradle (`build.gradle.kts`, `libs.versions.toml`), `:domain`, `:usecases`, `:app` ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`).
-- [ ] **Red y DTOs (`data/src/main/java/com/albertmartorell/tvmaze/data/network/`):**
+- [x] **Pre-Check obligatorio:** Revisar `AGENTS.md`, `CONSTRAINTS.md`, `repository-pattern-governance`, `hilt`, `kotlin-coroutines-structured-concurrency`, `kotlin-style` y `testing-setup`. No modificar archivos Gradle (`build.gradle.kts`, `libs.versions.toml`), `:domain`, `:usecases`, `:app` ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`).
+- [x] **Red y DTOs (`data/src/main/java/com/albertmartorell/tvmaze/data/network/`):**
   - Crear `TvMazeApi.kt`: `internal interface TvMazeApi` con `@GET("search/shows") suspend fun searchShows(@Query("q") query: String): List<SearchShowResultDto>` y `@GET("shows/{id}") suspend fun getShowById(@Path("id") showId: Int): ShowDto`.
   - Crear `model/ShowDto.kt`: clases `internal` `@Serializable` (`SearchShowResultDto`, `ShowDto`, `ShowImageDto`, `ShowRatingDto`) sin valores por defecto (`= ...`).
   - Crear `SafeCall.kt`: `internal suspend inline fun <T> safeCall(crossinline action: suspend () -> T): Result<T, DomainError>` con `catch (e: CancellationException) { throw e }` antes de `catch (e: Exception) { Result.Error(e.toDomainError()) }`, y `internal fun Throwable.toDomainError(): DomainError` cubriendo `HttpException` (`404`, `429`, `5xx`/otros), `IOException` y `else -> DomainError.Unknown`.
-- [ ] **Mapeo y saneado HTML puro (`data/src/main/java/com/albertmartorell/tvmaze/data/mapper/`):**
+- [x] **Mapeo y saneado HTML puro (`data/src/main/java/com/albertmartorell/tvmaze/data/mapper/`):**
   - Crear `ShowMapper.kt`: `internal fun ShowDto.toDomain(): Show` extrayendo `imageUrl` (`original` no vacía con fallback a `medium`), `genres` sin elementos en blanco, `status` recortado o `null`, `premieredYear` (4 dígitos iniciales válidos) y `summary` mediante `internal object HtmlSanitizer` en Kotlin puro (sin `android.text.Html`, decodificando entidades nombradas y numéricas en una sola pasada y devolviendo `null` si queda vacío).
-- [ ] **Caché en memoria con TTL y reloj inyectable (`data/src/main/java/com/albertmartorell/tvmaze/data/cache/`):**
+- [x] **Caché en memoria con TTL y reloj inyectable (`data/src/main/java/com/albertmartorell/tvmaze/data/cache/`):**
   - Crear `TimeProvider.kt`: `internal fun interface TimeProvider { fun nowMillis(): Long }` e `internal class SystemTimeProvider @Inject constructor() : TimeProvider` basado en `TimeUnit.NANOSECONDS.toMillis(System.nanoTime())`.
   - Crear `ShowCacheDataSource.kt`: `internal interface ShowCacheDataSource` con `getSearchResults(normalizedQuery: String): List<Show>?`, `putSearchResults(normalizedQuery: String, shows: List<Show>)`, `getShowById(showId: Int): Show?` y `putShow(show: Show)`.
   - Crear `InMemoryShowCache.kt`: `internal class InMemoryShowCache @Inject constructor(private val timeProvider: TimeProvider) : ShowCacheDataSource` respaldado por `ConcurrentHashMap`, `private data class CacheEntry<T>(val value: T, val storedAtMillis: Long)`, constante `CACHE_TTL_MILLIS = 3 * 60 * 1_000L` con comentario breve de justificación, comprobación `ageMillis in 0 until CACHE_TTL_MILLIS`, borrado atómico `remove(key, entry)` al expirar e indexación simultánea de cada `Show` por `show.id` en `putSearchResults`.
-- [ ] **Repositorio (`data/src/main/java/com/albertmartorell/tvmaze/data/repository/`):**
+- [x] **Repositorio (`data/src/main/java/com/albertmartorell/tvmaze/data/repository/`):**
   - Crear `ShowRepositoryImpl.kt`: `internal class ShowRepositoryImpl @Inject constructor(private val api: TvMazeApi, private val cache: ShowCacheDataSource) : ShowRepository`.
   - En `searchShows(query)`: normalizar con `QueryNormalizer.normalize(query)`, devolver acierto de caché sin tocar red, ejecutar `safeCall { api.searchShows(normalizedQuery).map { it.show.toDomain() } }` sin `withContext(Dispatchers.IO)` redundante, guardar en caché solo si `Result.Success` (usando `when` exhaustivo) y devolver el `Result`.
   - En `getShowById(showId)`: devolver acierto de caché por `showId`, o consultar `safeCall { api.getShowById(showId).toDomain() }` y cachear con `putShow` solo si `Result.Success`.
-- [ ] **Inyección de dependencias Hilt (`data/src/main/java/com/albertmartorell/tvmaze/data/di/`):**
+- [x] **Inyección de dependencias Hilt (`data/src/main/java/com/albertmartorell/tvmaze/data/di/`):**
   - Crear `NetworkModule.kt`: `@Module @InstallIn(SingletonComponent::class) internal object NetworkModule` (exclusivamente `@Provides @Singleton`): `Json` (`ignoreUnknownKeys = true`, `explicitNulls = false`), `OkHttpClient` (timeouts comentados de `15 s` + `HttpLoggingInterceptor` en `Level.BASIC` solo en `BuildConfig.DEBUG`), `Retrofit` (`BASE_URL = "https://api.tvmaze.com/"` + `asConverterFactory("application/json; charset=UTF-8".toMediaType())`) y `TvMazeApi`.
   - Crear `DataBindingsModule.kt`: `@Module @InstallIn(SingletonComponent::class) internal abstract class DataBindingsModule` (exclusivamente `@Binds @Singleton`, sin `companion object`) vinculando `ShowRepositoryImpl -> ShowRepository`, `InMemoryShowCache -> ShowCacheDataSource` y `SystemTimeProvider -> TimeProvider`.
-- [ ] **Testing & Integration (Plan cerrado — 5 `@Test` JVM en 2 clases, 0 MockK, 0 Robolectric):**
+- [x] **Testing & Integration (Plan cerrado — 5 `@Test` JVM en 2 clases, 0 MockK, 0 Robolectric):**
   - *Presupuesto:* Máximo 3 `@Test` por clase y 5 `@Test` en total (límite <= 6). Cero KDoc en archivos de test.
   - Crear `data/src/test/java/com/albertmartorell/tvmaze/data/FakeTvMazeApi.kt` y `FakeTimeProvider.kt` (*fakes* manuales `internal`).
   - Crear `data/src/test/java/com/albertmartorell/tvmaze/data/repository/ShowRepositoryImplTest.kt` con **3 `@Test`** usando `runTest`:
@@ -185,16 +185,16 @@ No persistence changes required. *(Sin Room ni almacenamiento en disco según `C
   - Crear `data/src/test/java/com/albertmartorell/tvmaze/data/mapper/ShowMapperTest.kt` con **2 `@Test`**:
     1. `toDomain_stripsHtmlTagsDecodesEntitiesAndExtractsYear`: valida limpieza de etiquetas HTML, saltos de párrafo/línea, decodificación en una pasada (`&amp;`, `&#39;`, `&amp;lt;`), año `premiered` y prioridad `original`.
     2. `toDomain_handlesNullAndBlankOptionalFieldsSafely`: valida fallback de `image.medium`, `image = null`, `rating.average = null`, `genres = null`, `status` en blanco, `premiered` inválido y `summary` con HTML vacío.
-- [ ] **Static Audit & Compiler Self-Verification:**
+- [x] **Static Audit & Compiler Self-Verification:**
   - Ejecutar `node .agents/skills/workflow-validator/scripts/static-audit.mjs --base feature/tvm-03-data-tvmaze-cache --spec docs/features/tvm-03-data-tvmaze-cache/spec.md` (0 blockers y 0 `UNDECLARED_DIFF_SKILLS`).
   - Ejecutar `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug --parallel --build-cache --configuration-cache`.
   - Hacer commit estrictamente de código, tests y KDoc en `wt/impl-tvm-03-data-tvmaze-cache` y devolver evidencia exacta a `workflow-orchestrator`.
 
 ## 8. Validator Checklist (For `workflow-validator`)
 
-- [ ] Implementación estrictamente acotada a `tvm-03-data-tvmaze-cache` (`WIP=1`, solo `:data`), sin cambios en Gradle, `:domain`, `:usecases`, `:app` ni rutas protegidas, respetando `CONSTRAINTS.md` y minimizando complejidad aceptada.
-- [ ] Todos los Acceptance Scenarios (Scenarios 1–6) verificados con comportamiento real (caché TTL 3 min determinista, lookup por `showId` con fallback, HTML puro sin `android.text.Html`, mapeo de errores sin cachear fallos y relanzamiento de `CancellationException`).
-- [ ] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; separación estricta `@Provides`/`@Binds` sin `companion object`, visibilidad `internal` en `:data`, ausencia de `withContext(Dispatchers.IO)` redundante, ausencia de valores por defecto en DTOs y KDoc concisa solo en contratos/helpers previstos.
-- [ ] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida; presupuesto de tests cumplido (`5` `@Test` en 2 clases, <= 3/clase, *fakes* manuales sin MockK/Robolectric, cero duplicación y cero tests triviales).
-- [ ] Level 4 registrado como `N/A` (`UI Involved: no`).
-- [ ] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-03-data-tvmaze-cache/validator/validation-report.md`.
+- [x] Implementación estrictamente acotada a `tvm-03-data-tvmaze-cache` (`WIP=1`, solo `:data`), sin cambios en Gradle, `:domain`, `:usecases`, `:app` ni rutas protegidas, respetando `CONSTRAINTS.md` y minimizando complejidad aceptada.
+- [x] Todos los Acceptance Scenarios (Scenarios 1–6) verificados con comportamiento real (caché TTL 3 min determinista, lookup por `showId` con fallback, HTML puro sin `android.text.Html`, mapeo de errores sin cachear fallos y relanzamiento de `CancellationException`).
+- [x] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; separación estricta `@Provides`/`@Binds` sin `companion object`, visibilidad `internal` en `:data`, ausencia de `withContext(Dispatchers.IO)` redundante, ausencia de valores por defecto en DTOs y KDoc concisa solo en contratos/helpers previstos.
+- [x] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida; presupuesto de tests cumplido (`5` `@Test` en 2 clases, <= 3/clase, *fakes* manuales sin MockK/Robolectric, cero duplicación y cero tests triviales).
+- [x] Level 4 registrado como `N/A` (`UI Involved: no`).
+- [x] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-03-data-tvmaze-cache/validator/validation-report.md`.
