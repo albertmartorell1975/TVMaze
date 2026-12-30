@@ -4,20 +4,21 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `50495e6`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-04-design-system-splash` (`in_progress` en `.worktrees/impl-tvm-04-design-system-splash`, Issue `#9`)
-- PRs abiertas / bloqueos: Ninguna (`PR #6` fusionada en `develop @ 50495e6`)
-- Última verificación: `2026-12-30 @ 50495e6`
+- Feature activa: `tvm-04-design-system-splash` (`accepted` en `feature/tvm-04-design-system-splash` @ `da4be42`, Issue `#9`)
+- PRs abiertas / bloqueos: Pendiente abrir PR hacia `develop` (`tvm-05-search-viewmodel` ya desbloqueada en paralelo)
+- Última verificación: `2026-12-30 @ da4be42`
 
 ## Handoff activo
 
-- Objetivo: Implementar `tvm-04-design-system-splash` (`complexity: medium`, `UI Involved: yes`, Issue `#9`) con Splash Opción A (0 ms bloqueo + *fade-out* ~250 ms) y blindaje anti-salt blanc (`#121619` en Splash, `windowBackground`, `colorBackground` y `Surface`).
-- Notas en curso / decisiones pendientes: Checkpoint `"planner"` aprobado; próximo stop en `"implementer"` (`status: "passing"`) antes de lanzar `workflow-validator`.
-- Siguiente paso: Ejecutar 🟡 `workflow-implementer` dentro de `.worktrees/impl-tvm-04-design-system-splash`.
+- Objetivo: `tvm-04-design-system-splash` validada `ACCEPT` (`da4be42`, paridad con `ba2f55e`: `TVMazeTheme`, Splash Opción A 250 ms *fade-out* + `#121619`, `TVMazeNavHost` + `SharedTransitionLayout`, `static-audit` `0/0`, `@compiler` PASS, Level 4 Probes 4A/4B PASS en `emulator-5554`).
+- Notas en curso / decisiones pendientes: Publicar PR vinculada a `Closes #9` y esperar revisión/merge humano en GitHub.
+- Siguiente paso: Revisar y fusionar la PR de `tvm-04-design-system-splash` (en paralelo ya es ejecutable `tvm-05-search-viewmodel`).
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
 | Fecha | Feature | Estado / PR | SHA | Resumen |
 | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30` | `tvm-04-design-system-splash` | `accepted / Issue #9` | `da4be42` | `TVMazeTheme` M3 oscuro, Splash Opción A (*fade-out* 250 ms) con `VectorDrawable`, `TVMazeNavHost` + `SharedTransitionLayout` y Level 4 Probes 4A/4B PASS. |
 | `2026-12-30` | `tvm-03-data-tvmaze-cache` | `merged / PR #6` | `50495e6` | Cliente Retrofit TVMaze, `HtmlSanitizer` puro (`#[xX]`), caché TTL 3 min con purga en escritura, `SafeCall` cadena `cause`, Hilt y 5 `@Test` JVM fusionados en `develop`. |
 | `2026-12-30` | `tvm-02-domain-contracts` | `merged / PR #4` | `6d996fa` | Contratos puros `:domain` (`Show`, `DomainError`, `Result`, `QueryNormalizer`, `ShowRepository`), UseCases y 3 `@Test` JVM fusionados en `develop`. |
 | `2026-12-29` | `tvm-01-project-bootstrap` | `merged / PR #3` | `ae28980` | Bootstrap multimódulo (`:domain`, `:usecases`, `:data`, `:app`), Compose, Hilt `2.61` + Kotlin `2.4.21`, red y *edge-to-edge* fusionados en `develop`. |
