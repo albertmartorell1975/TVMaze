@@ -7,7 +7,7 @@ private val PREMIERED_YEAR_REGEX = Regex("""^(\d{4})(?:-\d{2}-\d{2})?$""")
 private val PARAGRAPH_BREAK_REGEX = Regex("""</p>\s*<p[^>]*>""", RegexOption.IGNORE_CASE)
 private val LINE_BREAK_REGEX = Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE)
 private val HTML_TAG_REGEX = Regex("""<[^>]*>""")
-private val HTML_ENTITY_REGEX = Regex("""&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);""")
+private val HTML_ENTITY_REGEX = Regex("""&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);""")
 
 internal fun ShowDto.toDomain(): Show = Show(
     id = id,
