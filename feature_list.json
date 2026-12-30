@@ -48,7 +48,7 @@
     "depends_on": [
       "tvm-01-project-bootstrap"
     ],
-    "status": "not_started",
+    "status": "in_progress",
     "require_review_after": [
       "planner",
       "implementer"

@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `50495e6`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-04-design-system-splash` (`not_started`, `spec.md` lista en `feature/tvm-04-design-system-splash`, Issue `#9`, pausa en checkpoint `"planner"`)
+- Feature activa: `tvm-04-design-system-splash` (`in_progress` en `.worktrees/impl-tvm-04-design-system-splash`, Issue `#9`)
 - PRs abiertas / bloqueos: Ninguna (`PR #6` fusionada en `develop @ 50495e6`)
 - Última verificación: `2026-12-30 @ 50495e6`
 
 ## Handoff activo
 
-- Objetivo: Revisar y aprobar `docs/features/tvm-04-design-system-splash/spec.md` (`complexity: medium`, `UI Involved: yes`, Issue `#9`) antes de lanzar `workflow-implementer` en `.worktrees/impl-tvm-04-design-system-splash`.
-- Notas en curso / decisiones pendientes: Checkpoint humano `"planner"` activo (`require_review_after: ["planner", "implementer"]`); 0 assets raster (solo `VectorDrawable` XML para Splash y Atrás) y 0 nuevos `@Test` por capa puramente declarativa.
-- Siguiente paso: Aprobar `spec.md` para iniciar Fase 2 (`workflow-implementer`) en el worktree aislado.
+- Objetivo: Implementar `tvm-04-design-system-splash` (`complexity: medium`, `UI Involved: yes`, Issue `#9`) con Splash Opción A (0 ms bloqueo + *fade-out* ~250 ms) y blindaje anti-salt blanc (`#121619` en Splash, `windowBackground`, `colorBackground` y `Surface`).
+- Notas en curso / decisiones pendientes: Checkpoint `"planner"` aprobado; próximo stop en `"implementer"` (`status: "passing"`) antes de lanzar `workflow-validator`.
+- Siguiente paso: Ejecutar 🟡 `workflow-implementer` dentro de `.worktrees/impl-tvm-04-design-system-splash`.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
