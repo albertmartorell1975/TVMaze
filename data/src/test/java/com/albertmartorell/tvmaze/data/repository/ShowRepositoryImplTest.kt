@@ -16,6 +16,7 @@ import kotlinx.serialization.SerializationException
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.HttpException
@@ -27,7 +28,8 @@ class ShowRepositoryImplTest {
     fun searchShows_cacheHitWithinTtlAndRefreshesAfterExpiration() = runTest {
         val timeProvider = FakeTimeProvider(currentTimeMillis = 0L)
         val api = FakeTvMazeApi()
-        val repository = ShowRepositoryImpl(api = api, cache = InMemoryShowCache(timeProvider))
+        val cache = InMemoryShowCache(timeProvider)
+        val repository = ShowRepositoryImpl(api = api, cache = cache)
 
         api.searchHandler = { listOf(SearchShowResultDto(show = sampleShowDto(id = 169, name = "Breaking Bad"))) }
 
@@ -49,6 +51,31 @@ class ShowRepositoryImplTest {
         assertTrue(refreshed is Result.Success)
         assertEquals(2, api.searchCallCount)
         assertEquals("Breaking Bad (Updated)", (refreshed as Result.Success).data.single().name)
+
+        val staleShow = refreshed.data.single().copy(id = 999)
+        cache.putSearchResults("stale-search", listOf(staleShow))
+        timeProvider.advanceBy(180_000L)
+        cache.putSearchResults("fresh-search", listOf(staleShow.copy(id = 1000)))
+        // Rewind to verify putSearchResults actively evicted expired entries rather than relying on read expiry.
+        timeProvider.advanceBy(-180_000L)
+        assertNull(cache.getSearchResults("stale-search"))
+        assertNull(cache.getShowById(999))
+
+        cache.putSearchResults("stale-show-write", listOf(staleShow.copy(id = 1001)))
+        timeProvider.advanceBy(180_000L)
+        cache.putShow(staleShow.copy(id = 1002))
+        timeProvider.advanceBy(-180_000L)
+        assertNull(cache.getSearchResults("stale-show-write"))
+        assertNull(cache.getShowById(1001))
+
+        val newerShow = staleShow.copy(id = 1003)
+        cache.putSearchResults("newer-entry", listOf(newerShow))
+        // Simulate a concurrent write sweeping with an earlier timestamp than the newer entry.
+        timeProvider.advanceBy(-1L)
+        cache.putShow(staleShow.copy(id = 1004))
+        timeProvider.advanceBy(1L)
+        assertEquals(listOf(newerShow), cache.getSearchResults("newer-entry"))
+        assertEquals(newerShow, cache.getShowById(1003))
     }
 
     @Test
@@ -91,12 +118,20 @@ class ShowRepositoryImplTest {
         val api = FakeTvMazeApi()
         val repository = ShowRepositoryImpl(api = api, cache = InMemoryShowCache(timeProvider))
 
+        val cycleA = RuntimeException("cycle A")
+        val cycleB = RuntimeException("cycle B", cycleA)
+        cycleA.initCause(cycleB)
         val failureCases = listOf(
             IOException("No internet") to DomainError.NetworkUnavailable,
             httpException(429) to DomainError.RateLimited,
             httpException(404) to DomainError.NotFound,
             httpException(500) to DomainError.ServerError,
             SerializationException("Bad JSON") to DomainError.Unknown,
+            RuntimeException("wrapped io", IOException("No internet")) to DomainError.NetworkUnavailable,
+            RuntimeException("wrapped 429", httpException(429)) to DomainError.RateLimited,
+            RuntimeException("wrapped 404", httpException(404)) to DomainError.NotFound,
+            RuntimeException("wrapped 500", httpException(500)) to DomainError.ServerError,
+            cycleA to DomainError.Unknown,
         )
 
         failureCases.forEach { (exception, expectedError) ->
@@ -117,22 +152,28 @@ class ShowRepositoryImplTest {
         assertEquals(failureCases.size + 1, api.detailCallCount)
         assertEquals(failureCases.size + 1, api.searchCallCount)
 
-        api.searchHandler = { throw CancellationException("search cancelled") }
-        api.detailHandler = { throw CancellationException("detail cancelled") }
-        val searchCancelled = try {
-            repository.searchShows("another query")
-            false
-        } catch (_: CancellationException) {
-            true
+        val cancellationCases = listOf(
+            CancellationException("cancelled"),
+            IOException("wrapped cancellation", CancellationException("inner")),
+        )
+        cancellationCases.forEach { failure ->
+            api.searchHandler = { throw failure }
+            api.detailHandler = { throw failure }
+            val searchCancelled = try {
+                repository.searchShows("another query")
+                false
+            } catch (_: CancellationException) {
+                true
+            }
+            val detailCancelled = try {
+                repository.getShowById(777)
+                false
+            } catch (_: CancellationException) {
+                true
+            }
+            assertTrue(searchCancelled)
+            assertTrue(detailCancelled)
         }
-        val detailCancelled = try {
-            repository.getShowById(777)
-            false
-        } catch (_: CancellationException) {
-            true
-        }
-        assertTrue(searchCancelled)
-        assertTrue(detailCancelled)
     }
 
     private fun httpException(code: Int): HttpException {

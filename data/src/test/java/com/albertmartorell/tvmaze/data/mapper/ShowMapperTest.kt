@@ -22,7 +22,7 @@ class ShowMapperTest {
             genres = listOf("Drama", "  Crime ", " "),
             status = " Ended ",
             premiered = "2008-01-20",
-            summary = "<p><b>Walt</b> &amp; Jesse&#39;s story.</p><p>Line 1<br/>Line 2 &amp;lt;tag&amp;gt;</p>",
+            summary = "<p><b>Walt</b> &amp; Jesse&#39;s story &#x41;&#X41;.</p><p>Line 1<br/>Line 2 &amp;lt;tag&amp;gt;</p>",
         )
 
         val show = dto.toDomain()
@@ -34,7 +34,7 @@ class ShowMapperTest {
         assertEquals(listOf("Drama", "Crime"), show.genres)
         assertEquals("Ended", show.status)
         assertEquals("2008", show.premieredYear)
-        assertEquals("Walt & Jesse's story.\n\nLine 1\nLine 2 &lt;tag&gt;", show.summary)
+        assertEquals("Walt & Jesse's story AA.\n\nLine 1\nLine 2 &lt;tag&gt;", show.summary)
     }
 
     @Test
