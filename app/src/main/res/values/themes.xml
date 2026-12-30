@@ -1,3 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.TVMaze" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.TVMaze" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tvmaze_background</item>
+        <item name="android:colorBackground">@color/tvmaze_background</item>
+    </style>
+
+    <style name="Theme.TVMaze.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tvmaze_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_tvmaze</item>
+        <item name="postSplashScreenTheme">@style/Theme.TVMaze</item>
+    </style>
 </resources>
