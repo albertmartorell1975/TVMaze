@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tvmaze_background">#121619</color>
+    <color name="tvmaze_primary">#3C948B</color>
+    <color name="tvmaze_primary_light">#57B8AE</color>
+</resources>

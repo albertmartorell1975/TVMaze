@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M38.5,36.5 A15,15 0 0 1 59.5,36.5"
+        android:strokeWidth="3.2"
+        android:strokeColor="@color/tvmaze_primary_light"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M43,41.5 A9,9 0 0 1 55,41.5"
+        android:strokeWidth="3.0"
+        android:strokeColor="@color/tvmaze_primary_light"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M66.0,35.0 A15.5,15.5 0 0 1 77.4,48.6"
+        android:strokeWidth="3.2"
+        android:strokeColor="@color/tvmaze_primary_light"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M64.3,41.3 A9,9 0 0 1 71.0,49.2"
+        android:strokeWidth="3.0"
+        android:strokeColor="@color/tvmaze_primary_light"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M45,48.5 L39.5,43"
+        android:strokeWidth="2.8"
+        android:strokeColor="@color/tvmaze_primary"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M36,49 L60,49 Q65,49 65,54 L65,66 Q65,71 60,71 L36,71 Q31,71 31,66 L31,54 Q31,49 36,49 Z"
+        android:strokeWidth="4.0"
+        android:strokeColor="@color/tvmaze_primary"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M39,53.5 L55,53.5 Q57.5,53.5 57.5,56 L57.5,64 Q57.5,66.5 55,66.5 L39,66.5 Q36.5,66.5 36.5,64 L36.5,56 Q36.5,53.5 39,53.5 Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="@color/tvmaze_primary_light"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M37,71.5 L34.5,76"
+        android:strokeWidth="3.6"
+        android:strokeColor="@color/tvmaze_primary"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M59,71.5 L61.5,76"
+        android:strokeWidth="3.6"
+        android:strokeColor="@color/tvmaze_primary"
+        android:strokeLineCap="round" />
+</vector>

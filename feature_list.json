@@ -48,14 +48,14 @@
     "depends_on": [
       "tvm-01-project-bootstrap"
     ],
-    "status": "not_started",
+    "status": "accepted",
     "require_review_after": [
       "planner",
       "implementer"
     ],
-    "complexity": null,
-    "pr": null,
-    "last_verified_sha": null
+    "complexity": "medium",
+    "pr": 14,
+    "last_verified_sha": "7444b71"
   },
   {
     "id": "tvm-05-search-viewmodel",
