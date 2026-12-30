@@ -53,7 +53,7 @@
       "planner",
       "implementer"
     ],
-    "complexity": null,
+    "complexity": "medium",
     "pr": null,
     "last_verified_sha": null
   },
