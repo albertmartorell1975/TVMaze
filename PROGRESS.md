@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `50495e6`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-04-design-system-splash` (`accepted` en `feature/tvm-04-design-system-splash` @ `da4be42`, `PR #14`, `Closes #9`)
-- PRs abiertas / bloqueos: `PR #14` (`tvm-04-design-system-splash` -> `develop`, pendiente de revisión/merge humano; `tvm-05-search-viewmodel` ya desbloqueada en paralelo)
+- Feature activa: `tvm-04-design-system-splash` (`in_progress` — `review-fix` Round #1 en `feature/tvm-04-design-system-splash`, `PR #14`, `Closes #9`)
+- PRs abiertas / bloqueos: `PR #14` (`tvm-04-design-system-splash` -> `develop`, `review-fix` Round #1 en curso; `tvm-05-search-viewmodel` ya desbloqueada en paralelo)
 - Última verificación: `2026-12-30 @ da4be42`
 
 ## Handoff activo
 
-- Objetivo: `tvm-04-design-system-splash` publicada en `PR #14` (`da4be42`, paridad con `ba2f55e`: `TVMazeTheme`, Splash Opción A 250 ms *fade-out* + `#121619`, `TVMazeNavHost` + `SharedTransitionLayout`, `static-audit` `0/0`, `@compiler` PASS, Level 4 Probes 4A/4B PASS en `emulator-5554`).
-- Notas en curso / decisiones pendientes: Esperando revisión/merge humano de `PR #14` (Issue `#9`); en paralelo ya es ejecutable `tvm-05-search-viewmodel` (Issue `#10`).
-- Siguiente paso: Revisar y fusionar `PR #14` en GitHub o iniciar `tvm-05-search-viewmodel`.
+- Objetivo: Aplicar `PR Review Round #1` en `PR #14` (`data class ShowPosterSharedElementKey(val showId: Int)` en `Destinations.kt` sin literal de texto, aprobado por el desarrollador y sincronizado en `spec.md`).
+- Notas en curso / decisiones pendientes: Checkpoint `"implementer"` activo (`require_review_after: ["planner", "implementer"]`); pausa obligatoria en `passing` antes de `workflow-validator`.
+- Siguiente paso: Ejecutar 🟡 `workflow-implementer` en `.worktrees/impl-tvm-04-design-system-splash` para Round #1.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 

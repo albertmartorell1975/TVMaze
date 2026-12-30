@@ -63,7 +63,7 @@ para que la app tenga una presentación profesional y una base sólida sobre la 
 #### Scenario 3: Contrato de navegación tipada y clave compartida para transición Hero
 * **Given** `TVMazeNavHost` envuelto en `SharedTransitionLayout` con `TVMazeAppState`
 * **When** se invoca `appState.navigateToDetail(showId)` o `appState.navigateBack()`
-* **Then** `NavHost` resuelve de forma tipada `DetailRoute(showId)` (payload ID-only, `launchSingleTop = true`), expone `showPosterSharedElementKey(showId)` como clave única para la futura transición Hero y vuelve limpiamente a `SearchRoute` con `navigateUp()`.
+* **Then** `NavHost` resuelve de forma tipada `DetailRoute(showId)` (payload ID-only, `launchSingleTop = true`), expone `ShowPosterSharedElementKey(showId)` como clave tipada única para la futura transición Hero y vuelve limpiamente a `SearchRoute` con `navigateUp()`.
 
 #### Scenario 4: Compilación, Lint, Previews y recuperación tras *process death*
 * **Given** la implementación completa en `:app` con multipreviews `@TVMazeThemePreview` y `@TVMazeDevicePreview`
@@ -78,7 +78,7 @@ para que la app tenga una presentación profesional y una base sólida sobre la 
 * `app/src/main/AndroidManifest.xml` — Ya configura `android:exported="true"`, `android:screenOrientation="portrait"` y `android:windowSoftInputMode="adjustResize"` en `MainActivity`, y `@style/Theme.TVMaze` en `<application>`.
 * `app/src/main/res/values/themes.xml` y `strings.xml` — Contienen el tema base `Theme.TVMaze` sin `windowBackground` y solo `app_name`.
 * `DESIGN.md`, `CONSTRAINTS.md`, `docs/build-brief.md` y `docs/design/concepts/splash-v1.jpg` — Fijan paleta hex exacta, tipografía, formas, contraste AA, idioma español y estilo geométrico del icono TVMaze.
-* `docs/features/tvm-06-search-screen/brief.md` y `docs/features/tvm-07-show-detail/brief.md` — Confirman los contratos que consumen `SearchRoute`, `DetailRoute(showId: Int)`, `SharedTransitionLayout` y `showPosterSharedElementKey`.
+* `docs/features/tvm-06-search-screen/brief.md` y `docs/features/tvm-07-show-detail/brief.md` — Confirman los contratos que consumen `SearchRoute`, `DetailRoute(showId: Int)`, `SharedTransitionLayout` y `ShowPosterSharedElementKey`.
 
 ### Existing Patterns To Follow
 * Paquete raíz `:app`: `com.albertmartorell.tvmaze`, subpaquetes `ui.theme` y `ui.navigation`.
@@ -94,7 +94,7 @@ para que la app tenga una presentación profesional y una base sólida sobre la 
   * `app/src/main/java/com/albertmartorell/tvmaze/ui/theme/Shape.kt` — create; `TVMazeShapes` (`8.dp`, `12.dp`, `16.dp`, `999.dp`).
   * `app/src/main/java/com/albertmartorell/tvmaze/ui/theme/Theme.kt` — create; composable raíz `TVMazeTheme`.
   * `app/src/main/java/com/albertmartorell/tvmaze/ui/theme/Previews.kt` — create; anotaciones `@TVMazeThemePreview` y `@TVMazeDevicePreview`.
-  * `app/src/main/java/com/albertmartorell/tvmaze/ui/navigation/Destinations.kt` — create; `SearchRoute`, `DetailRoute(showId: Int)` y `showPosterSharedElementKey(showId: Int)`.
+  * `app/src/main/java/com/albertmartorell/tvmaze/ui/navigation/Destinations.kt` — create; `SearchRoute`, `DetailRoute(showId: Int)` y `ShowPosterSharedElementKey(showId: Int)`.
   * `app/src/main/java/com/albertmartorell/tvmaze/ui/navigation/TVMazeAppState.kt` — create; state holder `TVMazeAppState` y `rememberTVMazeAppState`.
   * `app/src/main/java/com/albertmartorell/tvmaze/ui/navigation/TVMazeNavHost.kt` — create; `SharedTransitionLayout` + `NavHost` + placeholders privados mínimos y sus `@Preview`.
   * `app/src/main/java/com/albertmartorell/tvmaze/MainActivity.kt` — modify; `installSplashScreen()`, `enableEdgeToEdge` oscuro fijo, `TVMazeTheme` y `TVMazeNavHost`.
@@ -116,7 +116,7 @@ para que la app tenga una presentación profesional y una base sólida sobre la 
   - **Rutas tipadas (`Destinations.kt`):**
     - `@Serializable data object SearchRoute` (destino inicial).
     - `@Serializable data class DetailRoute(val showId: Int)` (ID-only para evitar `TransactionTooLargeException`).
-    - `fun showPosterSharedElementKey(showId: Int): String = "show-poster-$showId"`.
+    - `data class ShowPosterSharedElementKey(val showId: Int)`.
   - **Contenedor (`TVMazeNavHost.kt`):** `SharedTransitionLayout` envolviendo `NavHost(navController = appState.navController, startDestination = SearchRoute)`. En esta slice los destinos renderizan `SearchPlaceholderScreen` (título `TVMaze` + subtítulo *"Buscador de series"* sobre fondo `#121619`) y `DetailPlaceholderScreen` (`TopAppBar` con botón Atrás `>= 48.dp`, `contentDescription = "Volver"` y título *"Detalle"*).
   - **Accesibilidad y tipografía:** Todos los textos `>= 12.sp` (incluyendo `labelSmall` y `bodySmall`), soporte escalado 200 % (`sp` + contenedores flexibles sin alturas fijas), `start/end` exclusivamente (RTL) y `autoMirrored="true"` en `ic_arrow_back.xml`.
   - **Edge-to-edge:** `SystemBarStyle.dark(Color.TRANSPARENT)` en barra de estado y navegación; `Scaffold` propio en cada pantalla usando `innerPadding` + `consumeWindowInsets(innerPadding)` o `TopAppBar`.
@@ -142,7 +142,7 @@ No persistence changes required.
 ## 6. Durable Documentation Impact (Implementer KDoc & Stage 4 Consolidation)
 * **KDoc Targets (`workflow-implementer` — concise 1–2 sentence English KDoc on public contracts only; zero KDoc on raw color/typography/shape vals, `private` placeholders, or `@Preview`s):**
   * `TVMazeTheme` — Root Material 3 dark theme configured with the fixed TVMaze palette, typography (`>= 12.sp`), and shapes.
-  * `SearchRoute`, `DetailRoute`, `showPosterSharedElementKey` — Type-safe ID-only navigation routes and canonical Hero poster transition key shared across Search and Detail.
+  * `SearchRoute`, `DetailRoute`, `ShowPosterSharedElementKey` — Type-safe ID-only navigation routes and canonical Hero poster transition key shared across Search and Detail.
   * `TVMazeAppState`, `rememberTVMazeAppState` — Navigation state holder encapsulating `NavHostController` and intent-driven transitions.
   * `TVMazeNavHost` — Root `NavHost` wrapped in `SharedTransitionLayout` wiring `SearchRoute` and `DetailRoute`.
 * **`ARCHITECTURE.md`:** `not needed` — la estructura base sigue lo recogido en `AGENTS.md`.
@@ -169,7 +169,7 @@ No persistence changes required.
   - Crear `Theme.kt` con `@Composable fun TVMazeTheme(content: @Composable () -> Unit)` y KDoc concisa en inglés.
   - Crear `Previews.kt` con `@TVMazeThemePreview` (Oscuro `es` + Fuente grande `fontScale = 2.0f`) y `@TVMazeDevicePreview` (`360dp x 800dp` + `411dp x 891dp` portrait).
 - [x] **Navegación tipada y `SharedTransitionLayout` (`app/src/main/java/com/albertmartorell/tvmaze/ui/navigation/`):**
-  - Crear `Destinations.kt` con `@Serializable data object SearchRoute`, `@Serializable data class DetailRoute(val showId: Int)` y `fun showPosterSharedElementKey(showId: Int): String = "show-poster-$showId"`.
+  - Crear `Destinations.kt` con `@Serializable data object SearchRoute`, `@Serializable data class DetailRoute(val showId: Int)` y `data class ShowPosterSharedElementKey(val showId: Int)`.
   - Crear `TVMazeAppState.kt` con `@Stable class TVMazeAppState(val navController: NavHostController)` (`navigateToDetail(showId: Int)` con `launchSingleTop = true` y `navigateBack(): Boolean = navController.navigateUp()`) y `@Composable fun rememberTVMazeAppState(...)`.
   - Crear `TVMazeNavHost.kt`: `@Composable fun TVMazeNavHost(appState: TVMazeAppState, modifier: Modifier = Modifier)` envolviendo `NavHost(navController = appState.navController, startDestination = SearchRoute)` dentro de `SharedTransitionLayout(modifier = modifier)`. Añadir `private fun SearchPlaceholderScreen(modifier: Modifier = Modifier)` y `private fun DetailPlaceholderScreen(showId: Int, onNavigateBack: () -> Unit, modifier: Modifier = Modifier)` respetando `Scaffold` + `consumeWindowInsets`, `modifier` en raíz primero, formato multilínea con 3+ modifiers, `stringResource(...)` y `@TVMazeThemePreview` + `@TVMazeDevicePreview` sin KDoc.
 - [x] **Testing & Integration (Plan cerrado — `0` tests nuevos, validación vía `@Preview` + `@compiler`):**
