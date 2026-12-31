@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `8279911`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-06-search-screen` (`in_progress` — implementando en `.worktrees/impl-tvm-06-search-screen` desde `feature/tvm-06-search-screen`, Issue `#11`)
+- Feature activa: `tvm-06-search-screen` (`passing` en `wt/impl-tvm-06-search-screen` @ `d66ef79`, Issue `#11`, esperando checkpoint humano `implementer`)
 - PRs abiertas / bloqueos: Ninguna PR bloqueante abierta (`PR #14` y `PR #15` fusionadas en `develop`)
 - Última verificación: `2026-12-31 @ 8279911`
 
 ## Handoff activo
 
-- Objetivo: Implementar `SearchScreen`, componentes Compose (`key(content.shows)`), `UiText`/`DomainErrorExt`, 8 `VectorDrawable` XML, conexión en `TVMazeNavHost` y `1 @Test` JVM (`DomainErrorExtTest`).
-- Notas en curso / decisiones pendientes: `spec.md` aprobada (`complexity: medium`, `UI Involved: yes`); checkpoint activo tras `implementer`.
-- Siguiente paso: Completar implementación, `static-audit` y `@compiler` en el worktree para revisión en el checkpoint `implementer`.
+- Objetivo: Revisar la implementación de `tvm-06-search-screen` (`d66ef79`: 17 archivos, 8 `VectorDrawable` XML, `UiText`/`DomainErrorExt`, `SearchScreen` + `key(content.shows)`, `TVMazeNavHost` y `1 @Test` JVM).
+- Notas en curso / decisiones pendientes: `static-audit` `0/0` y `@compiler` PASS (`13/13` tests, `0` warnings Lint en archivos tocados, `assembleDebug` OK). Checkpoint humano tras `implementer` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Aprobar para lanzar `workflow-validator` (Fase 3A `bug-hunt` + Fase 3B `qa-verify` + Probes 4A/4B en emulador).
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
