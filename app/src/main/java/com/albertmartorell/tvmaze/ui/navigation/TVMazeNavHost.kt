@@ -1,9 +1,7 @@
 package com.albertmartorell.tvmaze.ui.navigation
 
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -26,6 +24,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.albertmartorell.tvmaze.R
+import com.albertmartorell.tvmaze.ui.search.SearchScreen
 import com.albertmartorell.tvmaze.ui.theme.TVMazeDevicePreview
 import com.albertmartorell.tvmaze.ui.theme.TVMazeTheme
 import com.albertmartorell.tvmaze.ui.theme.TVMazeThemePreview
@@ -45,7 +44,12 @@ fun TVMazeNavHost(
             startDestination = SearchRoute,
         ) {
             composable<SearchRoute> {
-                SearchPlaceholderScreen(modifier = Modifier.fillMaxSize())
+                SearchScreen(
+                    onShowClick = appState::navigateToDetail,
+                    sharedTransitionScope = this@SharedTransitionLayout,
+                    animatedVisibilityScope = this@composable,
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
             composable<DetailRoute> { backStackEntry ->
                 val route = backStackEntry.toRoute<DetailRoute>()
@@ -55,38 +59,6 @@ fun TVMazeNavHost(
                     modifier = Modifier.fillMaxSize(),
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun SearchPlaceholderScreen(
-    modifier: Modifier = Modifier,
-) {
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            Text(
-                text = stringResource(R.string.splash_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
         }
     }
 }
@@ -140,15 +112,6 @@ private fun DetailPlaceholderScreen(
                 textAlign = TextAlign.Center,
             )
         }
-    }
-}
-
-@TVMazeThemePreview
-@TVMazeDevicePreview
-@Composable
-private fun SearchPlaceholderScreenPreview() {
-    TVMazeTheme {
-        SearchPlaceholderScreen(modifier = Modifier.fillMaxSize())
     }
 }
 
