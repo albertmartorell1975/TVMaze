@@ -1,8 +1,6 @@
 package com.albertmartorell.tvmaze.ui.search
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,26 +22,27 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.ColorImage
-import coil3.annotation.ExperimentalCoilApi
-import coil3.compose.AsyncImagePreviewHandler
-import coil3.compose.LocalAsyncImagePreviewHandler
 import com.albertmartorell.tvmaze.domain.model.DomainError
+import com.albertmartorell.tvmaze.ui.search.components.SearchEmptyInitialView
+import com.albertmartorell.tvmaze.ui.search.components.SearchEmptyNoResultsView
+import com.albertmartorell.tvmaze.ui.search.components.SearchFullscreenErrorView
+import com.albertmartorell.tvmaze.ui.search.components.SearchHeaderSection
+import com.albertmartorell.tvmaze.ui.search.components.SearchPreviewContainer
+import com.albertmartorell.tvmaze.ui.search.components.SearchSyncErrorBanner
+import com.albertmartorell.tvmaze.ui.search.components.ShowResultsGrid
+import com.albertmartorell.tvmaze.ui.search.components.previewShows
+import com.albertmartorell.tvmaze.ui.theme.TVMazeAccessibilityPreview
 import com.albertmartorell.tvmaze.ui.theme.TVMazeDevicePreview
-import com.albertmartorell.tvmaze.ui.theme.TVMazeSurfaceBorder
-import com.albertmartorell.tvmaze.ui.theme.TVMazeTheme
 import com.albertmartorell.tvmaze.ui.theme.TVMazeThemePreview
 
 /**
@@ -216,77 +215,24 @@ fun SearchScreenContent(
     }
 }
 
-@OptIn(ExperimentalCoilApi::class)
-private val previewAsyncImageHandler = AsyncImagePreviewHandler {
-    ColorImage(color = TVMazeSurfaceBorder.toArgb())
-}
-
-private val previewShows = listOf(
-    ShowCardUiModel(
-        id = 169,
-        name = "Breaking Bad",
-        imageUrl = "https://preview.invalid/breaking-bad.jpg",
-        ratingLabel = "9.2",
-        subtitle = "Drama · 2008",
-    ),
-    ShowCardUiModel(
-        id = 541,
-        name = "Prison Break",
-        imageUrl = "https://preview.invalid/prison-break.jpg",
-        ratingLabel = "8.4",
-        subtitle = "Acción · 2005",
-    ),
-    ShowCardUiModel(
-        id = 17861,
-        name = "Dark",
-        imageUrl = "",
-        ratingLabel = "",
-        subtitle = "Ciencia ficción · 2017",
-    ),
-    ShowCardUiModel(
-        id = 526,
-        name = "Breakout Kings",
-        imageUrl = "https://preview.invalid/breakout-kings.jpg",
-        ratingLabel = "7.3",
-        subtitle = "Crimen · 2011",
-    ),
-)
-
-@OptIn(ExperimentalCoilApi::class)
 @Composable
 private fun SearchPreviewShell(
     query: String,
     uiState: SearchUiState,
 ) {
-    TVMazeTheme {
-        CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewAsyncImageHandler) {
-            SharedTransitionLayout {
-                AnimatedVisibility(visible = true) {
-                    SearchScreenContent(
-                        query = query,
-                        uiState = uiState,
-                        sharedTransitionScope = this@SharedTransitionLayout,
-                        animatedVisibilityScope = this@AnimatedVisibility,
-                        onQueryChange = {},
-                        onClearQuery = {},
-                        onRetry = {},
-                        onShowClick = {},
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            }
-        }
+    SearchPreviewContainer { sharedTransitionScope, animatedVisibilityScope ->
+        SearchScreenContent(
+            query = query,
+            uiState = uiState,
+            sharedTransitionScope = sharedTransitionScope,
+            animatedVisibilityScope = animatedVisibilityScope,
+            onQueryChange = {},
+            onClearQuery = {},
+            onRetry = {},
+            onShowClick = {},
+            modifier = Modifier.fillMaxSize(),
+        )
     }
-}
-
-@TVMazeThemePreview
-@TVMazeDevicePreview
-@Composable
-private fun SearchScreenEmptyInitialPreview() {
-    SearchPreviewShell(
-        query = "",
-        uiState = SearchUiState(),
-    )
 }
 
 @TVMazeThemePreview
@@ -302,31 +248,7 @@ private fun SearchScreenResultsPreview() {
 }
 
 @TVMazeThemePreview
-@TVMazeDevicePreview
-@Composable
-private fun SearchScreenEmptyNoResultsPreview() {
-    SearchPreviewShell(
-        query = "zzzzzz",
-        uiState = SearchUiState(
-            content = SearchContent.EmptyNoResults("zzzzzz"),
-        ),
-    )
-}
-
-@TVMazeThemePreview
-@TVMazeDevicePreview
-@Composable
-private fun SearchScreenFullscreenErrorPreview() {
-    SearchPreviewShell(
-        query = "Breaking",
-        uiState = SearchUiState(
-            content = SearchContent.FullscreenError(DomainError.NetworkUnavailable),
-        ),
-    )
-}
-
-@TVMazeThemePreview
-@TVMazeDevicePreview
+@TVMazeAccessibilityPreview
 @Composable
 private fun SearchScreenSyncErrorPreview() {
     SearchPreviewShell(

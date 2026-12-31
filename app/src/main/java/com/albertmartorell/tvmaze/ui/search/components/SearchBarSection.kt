@@ -1,4 +1,4 @@
-package com.albertmartorell.tvmaze.ui.search
+package com.albertmartorell.tvmaze.ui.search.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +28,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.albertmartorell.tvmaze.R
+import com.albertmartorell.tvmaze.ui.theme.TVMazeTheme
+import com.albertmartorell.tvmaze.ui.theme.TVMazeThemePreview
 
 @Composable
 internal fun SearchHeaderSection(
@@ -136,5 +138,22 @@ internal fun SearchHeaderSection(
                 )
             }
         }
+    }
+}
+
+@TVMazeThemePreview
+@Composable
+private fun SearchHeaderSectionPreview() {
+    TVMazeTheme {
+        SearchHeaderSection(
+            query = "Breaking",
+            showInlineLoading = true,
+            onQueryChange = {},
+            onClearQuery = {},
+            onSearchSubmit = {},
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+        )
     }
 }

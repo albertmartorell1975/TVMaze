@@ -1,4 +1,4 @@
-package com.albertmartorell.tvmaze.ui.search
+package com.albertmartorell.tvmaze.ui.search.components
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SharedTransitionScope
@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -38,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.albertmartorell.tvmaze.R
 import com.albertmartorell.tvmaze.ui.navigation.ShowPosterSharedElementKey
+import com.albertmartorell.tvmaze.ui.search.ShowCardUiModel
+import com.albertmartorell.tvmaze.ui.theme.TVMazeThemePreview
 
 private const val GRID_COLUMNS = 2
 private const val POSTER_ASPECT_RATIO = 2f / 3f
@@ -204,6 +207,26 @@ private fun RatingBadge(
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
+            )
+        }
+    }
+}
+
+@TVMazeThemePreview
+@Composable
+private fun ShowGridCardPreview() {
+    SearchPreviewContainer { sharedTransitionScope, animatedVisibilityScope ->
+        Box(
+            modifier = Modifier
+                .width(180.dp)
+                .padding(12.dp),
+        ) {
+            ShowGridCard(
+                show = previewShows.first(),
+                sharedTransitionScope = sharedTransitionScope,
+                animatedVisibilityScope = animatedVisibilityScope,
+                onClick = {},
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
