@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `f4e1ae0`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-05-search-viewmodel` (`in_progress` en `.worktrees/impl-tvm-05-search-viewmodel`, desde `feature/tvm-05-search-viewmodel`)
+- Feature activa: `tvm-05-search-viewmodel` (`passing` en `.worktrees/impl-tvm-05-search-viewmodel` @ `d181f38`, en checkpoint `implementer`)
 - PRs abiertas / bloqueos: Ninguna (`PR #14` fusionada en `develop` @ `f4e1ae0`)
-- Última verificación: `2026-12-30 @ f4e1ae0`
+- Última verificación: `2026-12-31 @ d181f38`
 
 ## Handoff activo
 
-- Objetivo: `workflow-implementer` ejecutando `docs/features/tvm-05-search-viewmodel/spec.md` (`complexity: medium`, `UI Involved: no`) en `.worktrees/impl-tvm-05-search-viewmodel`.
-- Notas en curso / decisiones pendientes: Checkpoint `planner` aprobado por el desarrollador; próximo punto de parada en el checkpoint `implementer` (`require_review_after: ["planner", "implementer"]`).
-- Siguiente paso: Esperar entrega de `workflow-implementer` con `static-audit.mjs` y `@compiler` PASS para revisar antes de lanzar `workflow-validator`.
+- Objetivo: Revisar la implementación de `tvm-05-search-viewmodel` (`wt/impl-tvm-05-search-viewmodel` @ `d181f38`: 7 archivos, `4 @Test` JVM, `static-audit` `0` blockers, `@compiler` PASS) en el checkpoint `implementer`.
+- Notas en curso / decisiones pendientes: Esperando aprobación humana antes de ejecutar `workflow-validator` (Phase 3A `bug-hunt` + Phase 3B `qa-verify`, `complexity: medium`).
+- Siguiente paso: Aprobar el checkpoint `implementer` para lanzar la validación de solo lectura en `.worktrees/impl-tvm-05-search-viewmodel`.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
