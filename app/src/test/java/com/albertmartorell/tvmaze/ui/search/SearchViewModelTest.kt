@@ -168,6 +168,20 @@ class SearchViewModelTest {
             assertEquals(listOf("break", "stranger"), repository.cancelledQueries)
             assertEquals(SearchUiState(), viewModel.uiState.value)
             assertTrue(savedStateHandle.keys().isEmpty())
+
+            val preCollectionRepository = FakeShowRepository()
+            val preCollectionViewModel = SearchViewModel(
+                SearchShowsUseCase(preCollectionRepository),
+                SavedStateHandle(),
+            )
+            preCollectionViewModel.onQueryChange("dark")
+            preCollectionViewModel.onRetry()
+            preCollectionViewModel.onClearQuery()
+            backgroundScope.launch { preCollectionViewModel.uiState.collect {} }
+            advanceTimeBy(350L)
+            runCurrent()
+            assertEquals(SearchContent.EmptyInitial, preCollectionViewModel.uiState.value.content)
+            assertTrue(preCollectionRepository.startedQueries.isEmpty())
         }
 
     @Test
