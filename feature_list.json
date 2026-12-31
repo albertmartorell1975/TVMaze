@@ -64,14 +64,14 @@
       "tvm-02-domain-contracts",
       "tvm-03-data-tvmaze-cache"
     ],
-    "status": "not_started",
+    "status": "accepted",
     "require_review_after": [
       "planner",
       "implementer"
     ],
-    "complexity": null,
-    "pr": null,
-    "last_verified_sha": null
+    "complexity": "medium",
+    "pr": 15,
+    "last_verified_sha": "70d9424"
   },
   {
     "id": "tvm-06-search-screen",
