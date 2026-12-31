@@ -10,6 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
     uiMode = Configuration.UI_MODE_NIGHT_YES,
     showBackground = true,
 )
+annotation class TVMazeThemePreview
+
 @Preview(
     name = "Oscuro Fuente 2.0x (ES)",
     group = "Accessibility",
@@ -18,7 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
     fontScale = 2.0f,
     showBackground = true,
 )
-annotation class TVMazeThemePreview
+annotation class TVMazeAccessibilityPreview
 
 @Preview(
     name = "Móvil compacto",
