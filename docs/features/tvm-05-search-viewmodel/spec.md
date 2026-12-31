@@ -6,7 +6,7 @@
 * **`id`:** `tvm-05-search-viewmodel`
 * **`area`:** `search-presentation-viewmodel`
 * **`depends_on`:** `["tvm-02-domain-contracts", "tvm-03-data-tvmaze-cache"]`
-* **`status`:** `not_started`
+* **`status`:** `accepted`
 * **`complexity`:** `medium` — Implementa `SearchViewModel`, el estado híbrido (`SearchUiState`/`SearchContent`/`ShowCardUiModel`), el mapeador puro de tarjetas (`ShowCardUiMapper`) y 4 tests JVM deterministas en `:app` con concurrencia real (`flatMapLatest`), debounce, continuidad de resultados ante error de sincronización y restauración tras *process death* (`SavedStateHandle`), sin cambios en Gradle, red ni pantallas Compose.
 * **Execution Model Guidance (Stages 2–5):** Complejidad `medium` con `UI Involved: no` (lógica reactiva con cancelación cooperativa y `SavedStateHandle`) y pausa configurada (`require_review_after: ["planner", "implementer"]`). Conviene mantener **`High`** durante todo el bucle, o ejecutar `workflow-implementer` en `Medium` y volver a **`High`** antes de lanzar `workflow-validator` para auditar inicialización pasiva, cancelación real de coroutines, idempotencia de `onRetry()` y restauración en frío con `SavedStateHandle`.
 * **`module_topology`:** `Layer-Based (:domain, :usecases, :data, :app)`
@@ -132,17 +132,17 @@ No persistence changes required. *(Sin Room ni disco; solo persistencia efímera
 
 ## 7. Actionable Implementation Checklist (For `workflow-implementer`)
 
-- [ ] **Pre-Check obligatorio:** Consultar `AGENTS.md`, `CONSTRAINTS.md` y las skills de la Sección 2. No modificar archivos Gradle, `:domain`, `:usecases`, `:data`, `TVMazeNavHost.kt`, `strings.xml` ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`). Prohibido bloque `init {}`, imports de `R`, asignaciones `.value =`, `@Suppress`/`@SuppressLint` y KDoc en `*Test.kt`.
-- [ ] **Estado y modelo de tarjeta (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/SearchUiState.kt`):**
+- [x] **Pre-Check obligatorio:** Consultar `AGENTS.md`, `CONSTRAINTS.md` y las skills de la Sección 2. No modificar archivos Gradle, `:domain`, `:usecases`, `:data`, `TVMazeNavHost.kt`, `strings.xml` ni rutas protegidas (`PROGRESS.md`, `feature_list.json`, `AGENTS.md`). Prohibido bloque `init {}`, imports de `R`, asignaciones `.value =`, `@Suppress`/`@SuppressLint` y KDoc en `*Test.kt`.
+- [x] **Estado y modelo de tarjeta (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/SearchUiState.kt`):**
   - Definir `data class SearchUiState(val content: SearchContent = SearchContent.EmptyInitial, val isLoading: Boolean = false, val syncError: DomainError? = null)`.
   - Definir `sealed interface SearchContent` con `EmptyInitial`, `Results(val shows: List<ShowCardUiModel>)`, `EmptyNoResults(val query: String)` y `FullscreenError(val error: DomainError)`.
   - Definir `data class ShowCardUiModel(val id: Int, val name: String, val imageUrl: String, val ratingLabel: String, val subtitle: String)` estrictamente sin nulos ni valores por defecto.
-- [ ] **Mapeador de tarjeta (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/ShowCardUiMapper.kt`):**
+- [x] **Mapeador de tarjeta (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/ShowCardUiMapper.kt`):**
   - Implementar `internal fun Show.toCardUiModel(): ShowCardUiModel`:
     - `imageUrl = imageUrl.orEmpty()`
     - `ratingLabel = rating?.let { String.format(Locale.US, "%.1f", it) }.orEmpty()`
     - `subtitle = listOfNotNull(genres.firstOrNull()?.takeIf(String::isNotBlank), premieredYear?.takeIf(String::isNotBlank)).joinToString(" · ")`
-- [ ] **ViewModel pasivo (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/SearchViewModel.kt`):**
+- [x] **ViewModel pasivo (`app/src/main/java/com/albertmartorell/tvmaze/ui/search/SearchViewModel.kt`):**
   - Anotar `@OptIn(ExperimentalCoroutinesApi::class)` y `@HiltViewModel` con `@Inject constructor(private val searchShowsUseCase: SearchShowsUseCase, private val savedStateHandle: SavedStateHandle) : ViewModel()`.
   - Mantener `_query = MutableStateFlow(savedStateHandle.get<String>(KEY_QUERY).orEmpty())` y exponer `val query: StateFlow<String> = _query.asStateFlow()`.
   - Gestionar reintentos con `private val retryRequests = Channel<SearchIntent.Retry>(Channel.CONFLATED)` y un contador monotónico `retryCounter`.
@@ -154,7 +154,7 @@ No persistence changes required. *(Sin Room ni disco; solo persistencia efímera
     5. `stateIn(scope = viewModelScope, started = SharingStarted.Lazily, initialValue = SearchUiState())`.
   - Exponer `onQueryChange(newQuery: String)` (usa `_query.update { newQuery }` y actualiza o elimina `KEY_QUERY` en `savedStateHandle`), `onClearQuery()` (`_query.update { "" }` + `savedStateHandle.remove<String>(KEY_QUERY)`) y `onRetry()` (guarda síncrona `if (uiState.value.isLoading) return` + chequeo `QueryNormalizer.isSearchable(...)` + `retryRequests.trySend(...)`).
   - Incluir comentario breve encima de `SEARCH_DEBOUNCE_MS = 350L` explicando el motivo (*rate limit* de TVMaze) para cumplir `UNEXPLAINED_TIMING_CONSTANT`.
-- [ ] **Testing & Integration (Plan cerrado — `4 @Test` JVM puros en total, máx. `3` por clase):**
+- [x] **Testing & Integration (Plan cerrado — `4 @Test` JVM puros en total, máx. `3` por clase):**
   - *Infraestructura (`app/src/test/java/com/albertmartorell/tvmaze/testing/`):*
     - `MainDispatcherRule.kt` — `TestWatcher` con `UnconfinedTestDispatcher()` por defecto (`Dispatchers.setMain` / `Dispatchers.resetMain`).
     - `FakeShowRepository.kt` — implementa `ShowRepository` con `onSearch: suspend (String) -> Result<List<Show>, DomainError>`, `startedQueries`, `cancelledQueries` (registrando en `catch (e: CancellationException)` y relanzando siempre `e`) y `detailResult`.
@@ -164,16 +164,16 @@ No persistence changes required. *(Sin Room ni disco; solo persistencia efímera
     1. `initialState_isPassive_andQueryThresholdDebounceAndNormalizationFilterCalls` — verifica 0 llamadas antes de colectar y con `""` / `< 2` chars, colapso por *debounce* de 350 ms, deduplicación por consulta normalizada (`"break"` vs `"break "`), transición a `Results` y a `EmptyNoResults(query)`.
     2. `overlappingSearches_andClearQuery_cancelInFlightRequestAndPreventStaleResults` — verifica cancelación real de `"break"` suspendida al escribir `"dark"` (sin error por `CancellationException` y sin resultados obsoletos) y cancelación inmediata + limpieza de `SavedStateHandle` al invocar `onClearQuery()`.
     3. `searchErrors_handleFullscreenAndSyncErrorRetry_andSavedStateRestoresQuery` — verifica `FullscreenError` + `onRetry()` sin *debounce* e idempotente mientras `isLoading == true`, `Results` + `syncError` conservando resultados previos + `onRetry()` exitoso, y restauración en frío reutilizando la misma instancia de `SavedStateHandle` entre dos `SearchViewModel` (caja negra, sin exponer `KEY_QUERY`).
-- [ ] **Static Audit & Compiler Self-Verification:**
+- [x] **Static Audit & Compiler Self-Verification:**
   - Ejecutar `node .agents/skills/workflow-validator/scripts/static-audit.mjs --base feature/tvm-05-search-viewmodel --spec docs/features/tvm-05-search-viewmodel/spec.md` (0 blockers y 0 `UNDECLARED_DIFF_SKILLS`).
   - Ejecutar `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug --parallel --build-cache --configuration-cache`.
   - Hacer commit estrictamente de código, tests y KDoc en `wt/impl-tvm-05-search-viewmodel` y devolver la evidencia exacta a `workflow-orchestrator`.
 
 ## 8. Validator Checklist (For `workflow-validator`)
 
-- [ ] Implementación estrictamente acotada a `tvm-05-search-viewmodel` (`WIP=1`, solo `:app`, sin pantallas Compose, `strings.xml`, Gradle ni módulos `:domain`/`:usecases`/`:data`), minimizando complejidad aceptada y cumpliendo `CONSTRAINTS.md`.
-- [ ] Todos los Acceptance Scenarios (Scenarios 1–4) satisfechos con comportamiento real: inicialización pasiva (cero `init {}`), umbral `< 2`, *debounce* 350 ms, cancelación cooperativa real vía `flatMapLatest` sin capturar `CancellationException`, conservación de resultados en error de sincronización, `onRetry()` idempotente sin *debounce*, `onClearQuery()` inmediato y restauración en frío con `SavedStateHandle`.
-- [ ] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; se cumplen `viewmodel-architecture-governance` (`ShowCardUiModel` no nulo/sin defaults, cero `R.string`, `.update {}`), `kotlin-flow-state-event-modeling`, `kotlin-coroutines-structured-concurrency`, `hilt` y KDoc concisa solo en contratos públicos (cero KDoc en tests).
-- [ ] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida con grafo Hilt verificado (`assembleDebug`) y presupuesto estricto de tests respetado (`4 @Test` totales: `1` en `ShowCardUiMapperTest` y `3` en `SearchViewModelTest`; cero MockK, cero Robolectric, cero duplicación entre capas).
-- [ ] Level 4 Runtime Probes: `N/A` (`UI Involved: no` en esta slice; la verificación interactiva en emulador y Probes 4A/4B corresponden a `tvm-06-search-screen`).
-- [ ] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-05-search-viewmodel/validator/validation-report.md`.
+- [x] Implementación estrictamente acotada a `tvm-05-search-viewmodel` (`WIP=1`, solo `:app`, sin pantallas Compose, `strings.xml`, Gradle ni módulos `:domain`/`:usecases`/`:data`), minimizando complejidad aceptada y cumpliendo `CONSTRAINTS.md`.
+- [x] Todos los Acceptance Scenarios (Scenarios 1–4) satisfechos con comportamiento real: inicialización pasiva (cero `init {}`), umbral `< 2`, *debounce* 350 ms, cancelación cooperativa real vía `flatMapLatest` sin capturar `CancellationException`, conservación de resultados en error de sincronización, `onRetry()` idempotente sin *debounce*, `onClearQuery()` inmediato y restauración en frío con `SavedStateHandle`.
+- [x] `static-audit.mjs` pasa con 0 blockers y 0 `UNDECLARED_DIFF_SKILLS`; se cumplen `viewmodel-architecture-governance` (`ShowCardUiModel` no nulo/sin defaults, cero `R.string`, `.update {}`), `kotlin-flow-state-event-modeling`, `kotlin-coroutines-structured-concurrency`, `hilt` y KDoc concisa solo en contratos públicos (cero KDoc en tests).
+- [x] Evidencia `@compiler` (`testDebugUnitTest :domain:test :usecases:test lintDebug assembleDebug`) válida con grafo Hilt verificado (`assembleDebug`) y presupuesto estricto de tests respetado (`4 @Test` totales: `1` en `ShowCardUiMapperTest` y `3` en `SearchViewModelTest`; cero MockK, cero Robolectric, cero duplicación entre capas).
+- [x] Level 4 Runtime Probes: `N/A` (`UI Involved: no` en esta slice; la verificación interactiva en emulador y Probes 4A/4B corresponden a `tvm-06-search-screen`).
+- [x] Reporte de validación estructurado con tabla ligada al SHA devuelto a `workflow-orchestrator` para persistirlo en `docs/features/tvm-05-search-viewmodel/validator/validation-report.md`.
