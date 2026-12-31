@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `f4e1ae0`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-05-search-viewmodel` (`in_progress` — `review-fix` Round #1 en `PR #15`)
+- Feature activa: `tvm-05-search-viewmodel` (`passing` — `review-fix` Round #1 @ `c1633ed`, en checkpoint `implementer`)
 - PRs abiertas / bloqueos: `PR #15` (`tvm-05-search-viewmodel` -> `develop`, `review-fix` Round #1; bloquea `tvm-06-search-screen`)
-- Última verificación: `2026-12-31 @ b9e0281`
+- Última verificación: `2026-12-31 @ c1633ed`
 
 ## Handoff activo
 
-- Objetivo: Aplicar `PR Review Round #1` (`#2`, `#3`, `#4`, `#7`) desde `docs/features/tvm-05-search-viewmodel/validator/pr-review.md` en `.worktrees/impl-tvm-05-search-viewmodel`.
-- Notas en curso / decisiones pendientes: `BRIEF_AUDIT=PASS`; próximo punto de parada en el checkpoint `implementer` (`require_review_after: ["planner", "implementer"]`).
-- Siguiente paso: Esperar entrega de `workflow-implementer` Round #1 antes de validar.
+- Objetivo: Revisar el delta `PR Review Round #1` (`wt/impl-tvm-05-search-viewmodel` @ `c1633ed`: `#2`, `#3`, `#4`, `#7`; `static-audit` `0/0`, `4/4` tests JVM, `lintDebug` y `assembleDebug` PASS) en el checkpoint `implementer`.
+- Notas en curso / decisiones pendientes: Esperando aprobación humana antes de lanzar `workflow-validator` (Phase 3A `bug-hunt` + Phase 3B `qa-verify` con Fast Path elegible).
+- Siguiente paso: Aprobar el checkpoint `implementer` para validar el delta de Round #1.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
