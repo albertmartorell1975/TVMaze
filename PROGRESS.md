@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `8279911`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-06-search-screen` (`in_progress` — `review-fix` Round #1 en `.worktrees/impl-tvm-06-search-screen`, `PR #16`, `Closes #11`)
+- Feature activa: `tvm-06-search-screen` (`passing` — `review-fix` Round #1 en `wt/impl-tvm-06-search-screen` @ `eafb70a`, `PR #16`, esperando checkpoint `implementer`)
 - PRs abiertas / bloqueos: `PR #16` (`tvm-06-search-screen` -> `develop`, pendiente de revisión/merge humano; bloquea `tvm-07-show-detail`)
 - Última verificación: `2026-12-31 @ 9efbd7e`
 
 ## Handoff activo
 
-- Objetivo: Aplicar `PR Review Round #1` (`docs/features/tvm-06-search-screen/validator/pr-review.md`): `@TVMazeAccessibilityPreview`, quitar `maxLines = 2` del banner de sincronización, separar `SearchStatusViews.kt` en 4 archivos con previews y aligerar previews de `SearchScreen.kt`.
-- Notas en curso / decisiones pendientes: Checkpoint activo tras `implementer` (`require_review_after: ["planner", "implementer"]`).
-- Siguiente paso: Completar `workflow-implementer` Round #1 y parar en checkpoint `implementer` antes de revalidar.
+- Objetivo: Revisar `PR Review Round #1` (`eafb70a`: `@TVMazeAccessibilityPreview`, sin `maxLines = 2` en `SearchSyncErrorBanner`, 4 vistas separadas + `SearchPreviewSupport.kt`, previews en `SearchBarSection`/`ShowGridCard` y previews reducidas en `SearchScreen`).
+- Notas en curso / decisiones pendientes: `static-audit` `0/0`, `@compiler` PASS (`34s`, `13/13` tests, `0` warnings Lint en archivos tocados). Checkpoint humano tras `implementer` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Aprobar para lanzar `workflow-validator` (Fase 3A `bug-hunt` + Fase 3B `qa-verify` en emulador) y publicar el delta en `PR #16`.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
