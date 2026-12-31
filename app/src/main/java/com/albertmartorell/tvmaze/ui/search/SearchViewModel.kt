@@ -39,7 +39,7 @@ class SearchViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val _query = MutableStateFlow(savedStateHandle.get<String>(KEY_QUERY).orEmpty())
+    private val _query: MutableStateFlow<String> = MutableStateFlow(savedStateHandle[KEY_QUERY] ?: "")
     val query: StateFlow<String> = _query.asStateFlow()
 
     private val retryRequests = Channel<SearchIntent.Retry>(Channel.CONFLATED)
@@ -63,6 +63,7 @@ class SearchViewModel @Inject constructor(
         )
 
     fun onQueryChange(newQuery: String) {
+        retryRequests.tryReceive()
         if (newQuery.isNotBlank()) {
             savedStateHandle[KEY_QUERY] = newQuery
         } else {
@@ -72,6 +73,7 @@ class SearchViewModel @Inject constructor(
     }
 
     fun onClearQuery() {
+        retryRequests.tryReceive()
         savedStateHandle.remove<String>(KEY_QUERY)
         _query.update { "" }
     }
