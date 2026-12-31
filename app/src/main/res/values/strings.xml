@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TVMaze</string>
-    <string name="splash_subtitle">Buscador de series</string>
     <string name="detail_screen_title">Detalle</string>
     <string name="detail_placeholder_message">Ficha de la serie #%1$s disponible próximamente</string>
     <string name="cd_navigate_back">Volver</string>
+
+    <string name="search_placeholder">Buscar series de TV…</string>
+    <string name="search_empty_title">Encuentra tu próxima serie</string>
+    <string name="search_empty_subtitle">Escribe el título de una serie para empezar a buscar</string>
+    <string name="search_no_results_title">Sin resultados</string>
+    <string name="search_no_results_message">No se encontraron series para «%1$s». Prueba con otro título.</string>
+    <string name="search_sync_error_title">Error de sincronización</string>
+    <string name="action_retry">Reintentar</string>
+
+    <string name="error_network_title">Sin conexión</string>
+    <string name="error_network_message">No se pudo conectar con TVMaze. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="error_rate_limited_title">Demasiadas búsquedas</string>
+    <string name="error_rate_limited_message">Has alcanzado el límite temporal de TVMaze. Espera unos segundos y reintenta.</string>
+    <string name="error_server_title">Servicio no disponible</string>
+    <string name="error_server_message">TVMaze no responde correctamente ahora mismo. Inténtalo de nuevo más tarde.</string>
+    <string name="error_not_found_title">No encontrado</string>
+    <string name="error_not_found_message">No se encontró el contenido solicitado en TVMaze.</string>
+    <string name="error_unknown_title">Algo salió mal</string>
+    <string name="error_unknown_message">No se pudieron cargar las series. Inténtalo de nuevo.</string>
+
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="cd_show_poster">Póster de %1$s</string>
+    <string name="cd_show_rating">Puntuación %1$s sobre 10</string>
 </resources>

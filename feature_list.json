@@ -80,14 +80,14 @@
       "tvm-04-design-system-splash",
       "tvm-05-search-viewmodel"
     ],
-    "status": "not_started",
+    "status": "accepted",
     "require_review_after": [
       "planner",
       "implementer"
     ],
-    "complexity": null,
-    "pr": null,
-    "last_verified_sha": null
+    "complexity": "medium",
+    "pr": 16,
+    "last_verified_sha": "5b3c999"
   },
   {
     "id": "tvm-07-show-detail",
