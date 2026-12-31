@@ -80,7 +80,7 @@
       "tvm-04-design-system-splash",
       "tvm-05-search-viewmodel"
     ],
-    "status": "not_started",
+    "status": "in_progress",
     "require_review_after": [
       "planner",
       "implementer"
