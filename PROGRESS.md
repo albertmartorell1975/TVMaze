@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `f4e1ae0`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-05-search-viewmodel` (`accepted` en `feature/tvm-05-search-viewmodel` @ `b9e0281`, `PR #15`, `Closes #10`)
-- PRs abiertas / bloqueos: `PR #15` (`tvm-05-search-viewmodel` -> `develop`, pendiente de revisión/merge humano; bloquea `tvm-06-search-screen`)
+- Feature activa: `tvm-05-search-viewmodel` (`in_progress` — `review-fix` Round #1 en `PR #15`)
+- PRs abiertas / bloqueos: `PR #15` (`tvm-05-search-viewmodel` -> `develop`, `review-fix` Round #1; bloquea `tvm-06-search-screen`)
 - Última verificación: `2026-12-31 @ b9e0281`
 
 ## Handoff activo
 
-- Objetivo: `tvm-05-search-viewmodel` aceptada y publicada en `PR #15` (`b9e0281`, paridad con `d181f38`: `SearchViewModel` pasivo con `flatMapLatest`, debounce 350 ms, `SavedStateHandle`, `ShowCardUiMapper`, `4/4` tests JVM, `static-audit` `0` blockers, `@compiler` PASS).
-- Notas en curso / decisiones pendientes: Esperando revisión/merge humano de `PR #15` (Issue `#10`).
-- Siguiente paso: Revisar y fusionar `PR #15` en GitHub para desbloquear `tvm-06-search-screen` (o ejecutar `review-fix` si hay comentarios).
+- Objetivo: Aplicar `PR Review Round #1` (`#2`, `#3`, `#4`, `#7`) desde `docs/features/tvm-05-search-viewmodel/validator/pr-review.md` en `.worktrees/impl-tvm-05-search-viewmodel`.
+- Notas en curso / decisiones pendientes: `BRIEF_AUDIT=PASS`; próximo punto de parada en el checkpoint `implementer` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Esperar entrega de `workflow-implementer` Round #1 antes de validar.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 

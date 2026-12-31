@@ -64,7 +64,7 @@
       "tvm-02-domain-contracts",
       "tvm-03-data-tvmaze-cache"
     ],
-    "status": "accepted",
+    "status": "in_progress",
     "require_review_after": [
       "planner",
       "implementer"
