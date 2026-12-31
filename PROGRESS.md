@@ -4,15 +4,15 @@
 
 - Raíz del repositorio: `c:\Users\JoanGN\AndroidStudioProjects\TVMaze` (rama base: `develop` @ `8279911`)
 - Gate de verificación canónico: `./gradlew testDebugUnitTest :domain:test :usecases:test lintDebug --parallel --build-cache --configuration-cache`
-- Feature activa: `tvm-06-search-screen` (`accepted` en `feature/tvm-06-search-screen` @ `9efbd7e`, `PR #16`, `Closes #11`)
+- Feature activa: `tvm-06-search-screen` (`in_progress` — `review-fix` Round #1 en `.worktrees/impl-tvm-06-search-screen`, `PR #16`, `Closes #11`)
 - PRs abiertas / bloqueos: `PR #16` (`tvm-06-search-screen` -> `develop`, pendiente de revisión/merge humano; bloquea `tvm-07-show-detail`)
 - Última verificación: `2026-12-31 @ 9efbd7e`
 
 ## Handoff activo
 
-- Objetivo: `tvm-06-search-screen` aceptada (`9efbd7e`, paridad con `675830a`: `SearchScreen`, `SearchBarSection`, `ShowGridCard` con `key(content.shows)` y `ShowPosterSharedElementKey`, `SearchStatusViews`, `UiText`/`DomainErrorExt`, 8 `VectorDrawable` XML, `TVMazeNavHost`, `1 @Test` JVM, `static-audit` `0/0`, `@compiler` PASS, Probes 4A/4B PASS).
-- Notas en curso / decisiones pendientes: Esperando revisión/merge humano de `PR #16` (Issue `#11`).
-- Siguiente paso: Revisar y fusionar `PR #16` en GitHub para desbloquear `tvm-07-show-detail`.
+- Objetivo: Aplicar `PR Review Round #1` (`docs/features/tvm-06-search-screen/validator/pr-review.md`): `@TVMazeAccessibilityPreview`, quitar `maxLines = 2` del banner de sincronización, separar `SearchStatusViews.kt` en 4 archivos con previews y aligerar previews de `SearchScreen.kt`.
+- Notas en curso / decisiones pendientes: Checkpoint activo tras `implementer` (`require_review_after: ["planner", "implementer"]`).
+- Siguiente paso: Completar `workflow-implementer` Round #1 y parar en checkpoint `implementer` antes de revalidar.
 
 ## Hitos recientes (Últimos 5 — FIFO)
 
